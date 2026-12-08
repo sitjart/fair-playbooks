@@ -4,26 +4,25 @@ title: "Games and engagement activities"
 description: "Short, hands-on games that get people talking about their data before they care about FAIR: run them as a drop-in stand in a faculty foyer, at a lab meeting or as a module warm-up. Each comes with a facilitator run-sheet and printable handouts."
 ---
 
-<header class="mod-hero">
-  <div class="mod-hero-number"><span class="pixel-icon" data-pixel-icon="dice"></span></div>
-  <div class="mod-hero-content">
-    <h1 class="mod-hero-title">Games and engagement activities</h1>
-    <p class="mod-hero-summary">Short, hands-on games that get people talking about their data before they care about FAIR, or have even heard of it. Set one up as a drop-in stand in a faculty foyer or atrium and catch people as they walk past, use it as the hook at a lab meeting, induction or open day, or run it as a warm-up at the start of a module. Each comes with a facilitator run-sheet and printable handouts, and published games are credited to their authors.</p>
+<div class="mod-title">
+  <div class="mod-title-content">
+    <h1 class="mod-title-text">Games and engagement activities</h1>
+    <p class="mod-title-summary">Short, hands-on games that get people talking about their data before they care about FAIR, or have even heard of it. Set one up as a drop-in stand in a faculty foyer or atrium and catch people as they walk past, use it as the hook at a lab meeting, induction or open day, or run it as a warm-up at the start of a module. Each comes with a facilitator run-sheet and printable handouts, and published games are credited to their authors.</p>
   </div>
-</header>
+</div>
 
-<div class="act-grid">
+<div class="card-grid">
   {% assign acts = site.activities | sort: 'title' %}
   {% for a in acts %}
   <a class="card act-tile" href="{{ a.url | relative_url }}">
     <div class="module-number"><span class="pixel-icon" data-pixel-icon="dice" title="Game"></span></div>
-    <strong>{{ a.title }}</strong>
+    <strong class="card-title">{{ a.title }}</strong>
     <p class="muted">{{ a.summary }}</p>
     <dl class="act-tile-meta">
       {% if a.barrier %}<div><dt>Cracks</dt><dd>{{ a.barrier }}</dd></div>{% endif %}
       {% if a.time %}<div><dt>Time</dt><dd>{{ a.time }}</dd></div>{% endif %}
     </dl>
-    <span class="act-tile-cta">open + print →</span>
+    <span class="card-cta">open + print →</span>
   </a>
   {% endfor %}
 </div>

@@ -14,7 +14,6 @@ sources:
   - name: "BIOMEDASA – More Publications, Stronger Grants: Making Your Data Work Harder (FAIR talk, v3.0, March 2026)"
     note: "By Dr Zeliha Gozde Sahin, Dr Eva Caamaño Gutiérrez and Dr Saskia Lawson-Tovey, Computational Biology Facility (CBF), University of Liverpool. Co-designers and advisors: Dr Anthony Evans, Dr Christina McDonald, Dr Susana Gonzalez Dominguez, Dr Maria Tsakiroglou, Dr Shakir Atoyebi."
 tags: [foundations, principles, biomedical, clinical]
-drawnFromExistingResources: true
 playbook: [fairification]
 audience: [researcher, phd-student, postdoc, pi]
 scenario: [starting-project, training-team]

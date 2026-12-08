@@ -10,17 +10,14 @@ layout: default
 {%- endcomment -%}
 
 {%- assign id = page.slug -%}
-<!-- TITLE: the module icon and title, nothing else -->
+<!-- TITLE: tags, title and summary, flush with the left edge of the page -->
 <div class="mod-title">
-  <div class="mod-hero-number">
-    {%- if page.status == 'talking-points' -%}<span class="pixel-icon" data-pixel-icon="speech"></span>{%- elsif page.isSideRoom -%}<span class="pixel-icon" data-pixel-icon="sideroom"></span>{%- else -%}<span class="pixel-icon" data-pixel-icon="slides"></span>{%- endif -%}
-  </div>
   <div class="mod-title-content">
     {%- assign st = site.data.statuses[page.status] -%}
     {%- if page.isSideRoom or page.variant or st %}
     <div class="mod-hero-badges">
       {% if page.isSideRoom %}<span class="badge">side room</span>{% endif %}
-      {% if page.variant %}<span class="variant-chip">Version {{ page.variant }}</span>{% endif %}
+      {% if page.variant %}<span class="variant-chip">{{ page.variant | replace_first: ' – ', ' version – ' }}</span>{% endif %}
       {% if st %}<span class="status-chip">{{ st.label }}</span>{% endif %}
     </div>
     {%- endif %}
@@ -37,36 +34,15 @@ layout: default
 
 {% if has_session %}
 <section class="workshop-pack">
-  <div class="workshop-pack-header">
-    <span class="pixel-icon workshop-pack-chest" data-pixel-icon="chest"></span>
-    <div>
-      <div class="workshop-pack-eyebrow">Loot – workshop pack</div>
-      <h2 class="workshop-pack-title">Get the materials</h2>
-      <p class="workshop-pack-note muted">
-        Every format is built from the session below, with your institution's branding and contacts at the moment you download.
-        <a href="{{ '/branding/' | relative_url }}">Set up your institution</a>
-      </p>
-    </div>
-  </div>
+  <p class="workshop-pack-eyebrow">Get the materials</p>
   <div class="pack-downloads">
-    {% if present_page %}
-      <a class="pack-dl pack-dl-primary" href="{{ present_page.url | relative_url }}">Present live<span class="pack-dl-ext">in the browser – press S for the script</span></a>
-    {% endif %}
-    <button type="button" class="pack-dl" data-download="pptx"><span class="pack-dl-label">Download PowerPoint</span><span class="pack-dl-ext">.pptx – edit or save as PDF in PowerPoint, Keynote or Google Slides</span></button>
-    <button type="button" class="pack-dl" data-download="docx"><span class="pack-dl-label">Download facilitator guide</span><span class="pack-dl-ext">.docx – Word / Google Docs</span></button>
-    <button type="button" class="pack-dl" data-download="handout"><span class="pack-dl-label">Download participant handout</span><span class="pack-dl-ext">Word file to send as the session starts</span></button>
-    <a class="pack-dl" href="{{ '/promo/' | relative_url }}?module={{ id }}">Promo poster<span class="pack-dl-ext">slide – square – A4 flyer</span></a>
-    <a class="pack-dl" href="{{ '/certificate/' | relative_url }}?module={{ id }}">Certificates<span class="pack-dl-ext">print one per participant</span></a>
+    {% if present_page %}<a class="btn btn-primary" href="{{ present_page.url | relative_url }}" title="In the browser. Press S for the script.">Present live</a>{% endif %}
+    <button type="button" class="btn" data-download="pptx" title=".pptx: edit it, or save it as a PDF, in PowerPoint, Keynote or Google Slides">PowerPoint</button>
+    <button type="button" class="btn" data-download="docx" title=".docx for Word or Google Docs">Facilitator guide</button>
+    <button type="button" class="btn" data-download="handout" title="Word file to send as the session starts">Participant handout</button>
   </div>
+  <p class="muted">Built from the session below, with your institution's branding and contacts. <a href="{{ '/branding/' | relative_url }}">Set up your institution</a></p>
 </section>
-{% endif %}
-
-
-{% if page.drawnFromExistingResources %}
-<div class="callout">
-  <strong>Drawn from existing resources</strong> This module brings together established
-  sources: RDMkit, GO FAIR and the original FAIR principles paper. Follow the links for more depth.
-</div>
 {% endif %}
 
 {% if page.sources and page.sources.size > 0 %}
@@ -86,7 +62,7 @@ layout: default
 
 
 {% if has_session and body_parts.size > 1 %}
-<article class="prose mod-prose numbered">
+<article class="prose mod-prose">
   {{ body_parts[0] }}
 </article>
 {% endif %}
@@ -96,36 +72,37 @@ layout: default
   <h2 class="fac-title">Run this session</h2>
 
   {%- comment -%} The session as a game level: one block per step, width by
-    minutes. Flags mark checkpoints (never cut); dashed blocks are optional. {%- endcomment -%}
+    minutes. A flag marks a step where the room does something: a vote or an
+    exercise (worked out by _includes/step-kind.html). {%- endcomment -%}
   <ol class="level" aria-label="The session as a level">
     <li class="level-start" aria-hidden="true">Start</li>
     {%- for step in page.session %}
       {%- assign parts = step.minutes | split: '–' -%}
       {%- assign mins = 5 -%}{%- if parts.size >= 2 -%}{%- assign mins = parts[1] | plus: 0 | minus: parts[0] -%}{%- endif -%}
-      {%- assign cp = false -%}{%- if step.checkpoint or step.cut contains 'Never cut' -%}{%- assign cp = true -%}{%- endif -%}
-      <li class="level-step{% if cp %} is-checkpoint{% endif %}{% if step.optional %} is-optional{% endif %}" style="--min: {{ mins }}">
+      {%- include step-kind.html step=step -%}
+      <li class="level-step{% if step_kind %} is-interactive{% endif %}" style="--min: {{ mins }}">
         <a href="#step-{{ forloop.index }}" title="{{ step.title }}">
-          {%- if cp %}<span class="pixel-icon level-flag" data-pixel-icon="flag"></span>{% endif -%}
+          {%- if step_kind %}<span class="pixel-icon level-flag" data-pixel-icon="flag"></span>{% endif -%}
           <span class="level-block"><span class="level-num">{{ forloop.index }}</span></span>
           <span class="level-time">{{ mins }}'</span>
-          <span class="sr-only">Step {{ forloop.index }}: {{ step.title }}, {{ mins }} minutes{% if cp %}, checkpoint: never cut{% endif %}{% if step.optional %}, optional{% endif %}</span>
+          <span class="sr-only">Step {{ forloop.index }}: {{ step.title }}, {{ mins }} minutes{% if step_kind %}, {{ step_kind | downcase }}{% endif %}</span>
         </a>
       </li>
     {%- endfor %}
     <li class="level-goal" aria-hidden="true"><span class="pixel-icon" data-pixel-icon="star"></span></li>
   </ol>
-  <p class="level-legend"><span class="pixel-icon" data-pixel-icon="flag"></span> checkpoint: never cut <span class="level-legend-opt"></span> optional</p>
+  <p class="level-legend"><span class="pixel-icon" data-pixel-icon="flag"></span> the room does something: a vote or an exercise</p>
 
   <table class="fac-plan">
-    <thead><tr><th>Step</th><th>Time</th><th>If you need to cut</th></tr></thead>
+    <thead><tr><th>Step</th><th>Time</th><th>Vote or exercise</th></tr></thead>
     <tbody>
     {% for step in page.session %}
       {%- assign parts = step.minutes | split: '–' -%}
+      {%- include step-kind.html step=step -%}
       <tr>
         <td>{{ forloop.index }}. {{ step.title }}{% if step.optional %} <span class="fac-optional">optional</span>{% endif %}</td>
         <td>{% if parts.size >= 2 %}{{ parts[1] | plus: 0 | minus: parts[0] }} min{% endif %}</td>
-        {%- assign cp = false -%}{%- if step.checkpoint or step.cut contains 'Never cut' -%}{%- assign cp = true -%}{%- endif %}
-        <td{% if cp %} class="never"{% endif %}>{% if cp and step.cut == nil %}Never cut.{% else %}{{ step.cut }}{% endif %}</td>
+        <td>{% if step_kind %}<span class="fac-check"><span class="pixel-icon" data-pixel-icon="flag"></span>{{ step_kind }}</span>{% endif %}</td>
       </tr>
     {% endfor %}
     </tbody>
@@ -144,7 +121,8 @@ layout: default
       <div class="fac-card">
         <div class="fac-step-top">
           <h3 class="fac-step-title">{{ step.title }}</h3>
-          {%- if step.checkpoint or step.cut contains 'Never cut' %}<span class="fac-check"><span class="pixel-icon" data-pixel-icon="flag"></span>Checkpoint</span>{% endif %}
+          {%- include step-kind.html step=step -%}
+          {%- if step_kind %}<span class="fac-check"><span class="pixel-icon" data-pixel-icon="flag"></span>{{ step_kind }}</span>{% endif %}
           {%- if step.optional %}<span class="fac-optional">Optional</span>{% endif %}
           {%- if step.minutes -%}
             {%- assign parts = step.minutes | split: '–' -%}
@@ -177,7 +155,7 @@ layout: default
 </section>
 
 {% if body_parts.size > 1 %}
-<article class="prose mod-prose numbered">
+<article class="prose mod-prose">
   {{ body_parts[1] }}
 </article>
 {% endif %}
@@ -213,5 +191,5 @@ layout: default
 </div>
 
 <div class="mod-footer">
-  <a href="{{ '/modules/' | relative_url }}" class="hero-link">← all modules</a>
+  <a href="{{ '/modules/' | relative_url }}" class="btn">← All modules</a>
 </div>

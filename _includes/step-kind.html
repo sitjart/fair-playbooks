@@ -1,0 +1,19 @@
+{%- comment -%}
+  Works out what the room does in a step and leaves it in `step_kind`:
+  "Vote" (a slide with a poll), "Exercise" (a slide with a task, or an
+  exercise on the step), "Vote and exercise", or nothing if they only listen.
+  Pass step. Read step_kind straight after the include.
+{%- endcomment -%}
+{%- assign sk_vote = false -%}{%- assign sk_task = false -%}
+{%- if include.step.exercise -%}{%- assign sk_task = true -%}{%- endif -%}
+{%- if include.step.slide.poll -%}{%- assign sk_vote = true -%}{%- endif -%}
+{%- if include.step.slide.task -%}{%- assign sk_task = true -%}{%- endif -%}
+{%- for sk_slide in include.step.slides -%}
+  {%- if sk_slide.poll -%}{%- assign sk_vote = true -%}{%- endif -%}
+  {%- if sk_slide.task -%}{%- assign sk_task = true -%}{%- endif -%}
+{%- endfor -%}
+{%- assign step_kind = nil -%}
+{%- if sk_vote and sk_task -%}{%- assign step_kind = "Vote and exercise" -%}
+{%- elsif sk_vote -%}{%- assign step_kind = "Vote" -%}
+{%- elsif sk_task -%}{%- assign step_kind = "Exercise" -%}
+{%- endif -%}

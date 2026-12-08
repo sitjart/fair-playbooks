@@ -128,18 +128,18 @@ session:
 |---|---|
 | `title` | The step's name on the module page and in the plan. |
 | `minutes` | Where the step sits in the session, as a range with an en dash: `"25–35"`. The page works out the length (10 min). Steps follow on from each other and the last one ends at `duration`. Round lengths to 5 minutes where you can: nobody can promise a 3-minute step. Optional steps at the end can run past it. |
-| `checkpoint` | `true` means never drop this step: it's where the session's main point happens. It gets a flag on the level map and "Never cut." in the plan. |
-| `optional` | `true` means the whole step can be skipped or set as take-home. It's a dashed block on the level map. |
-| `cut` | A note on how to shorten this step if you're short of time, shown in the plan's "If you need to cut" column. The step still runs. |
+| `checkpoint` | `true` means never drop this step: it's where the session's main point happens. The Word facilitator guide marks it "Never cut." in its plan. |
+| `optional` | `true` means the whole step can be skipped or set as take-home. It's labelled "optional" in the plan and in the guide. |
+| `cut` | A note on how to shorten this step if you're short of time, shown in the Word facilitator guide's "If you need to cut" column. The step still runs. |
 | `script`, `tip` | For the facilitator. They go into the speaker notes (press S in the live slides) and the Word guide. Use `…` to mark a pause while people work. |
 | `principles` | FAIR principles the step covers. For the facilitator only; they never appear on a slide. |
 | `slides` | What the room sees: a list of slides, described below. |
 
 `checkpoint`, `optional` and `cut` answer different questions. Checkpoint: can this step be dropped? Never. Optional: can this step be dropped? Yes. Cut: how do I make this step shorter? A step can be a checkpoint and still have a cut note, for example `checkpoint: true` with `cut: "If short of time, fix two columns instead of the whole table."`
 
-This is how they look on the module page, from [module 02](../../modules/02-public-repos/): steps 4 and 6 are checkpoints (flags), step 7 is optional (dashed), and the last column holds the cut notes.
+The module page keeps the plan short: each step and its time. A flag on the level map, and in the plan's last column, marks a step where the room does something. You don't set it: a step gets a flag when one of its slides has a hands-up poll ("Vote") or an activity ("Exercise"). The cut notes and "Never cut." stay in the Word facilitator guide. This is how it looks, from [module 02](../../modules/02-public-repos/):
 
-![The level map and plan table of module 02: seven steps as blocks, flags over steps 4 and 6, step 7 dashed, and a table with each step's time and cut note](../../assets/images/guide/page-level-map.jpg)
+![The level map and plan table of module 02: seven steps as blocks, flags over the steps with a vote or an exercise, and a table with each step's time](../../assets/images/guide/page-level-map.jpg)
 
 ## Slides
 

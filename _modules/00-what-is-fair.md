@@ -24,7 +24,6 @@ sources:
     url: "https://www.openaire.eu/how-to-make-your-data-fair"
     note: "Guide for researchers, letter by letter, with links to repositories and standards"
 tags: [foundations, principles]
-drawnFromExistingResources: true
 # Foundational primer – belongs to both playbooks
 playbook: [fairification, communicate-advocate]
 audience: [researcher, phd-student, postdoc, pi, rdm-peer]
