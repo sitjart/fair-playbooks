@@ -38,7 +38,7 @@ end
 
 # 2. Home page: "On tour" names every confirmed visit and links to the events page
 home_html = File.read('_site/index.html')
-on_tour = home_html[/<section id="on-tour">.*?<\/section>/m]
+on_tour = home_html[/<section[^>]*\bid="on-tour"[^>]*>.*?<\/section>/m]
 expect(on_tour, 'Home page: the On tour section is missing')
 if on_tour
   tour_text = CGI.unescapeHTML(on_tour.gsub(/<[^>]+>/, ' '))

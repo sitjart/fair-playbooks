@@ -4,36 +4,57 @@ title: Home
 description: A facilitator's kit for RDM professionals running FAIR sessions – choose, adapt, deploy
 ---
 {%- assign modules = site.modules | sort: 'number' -%}
+{%- assign sessions = modules | where_exp: "m", "m.number < 10" -%}
+{%- assign talking = modules | where_exp: "m", "m.number >= 10" -%}
 
-<!-- HERO -->
-<section class="hero">
-  <p class="hero-eyebrow">{{ site.tagline }}</p>
-  <h1 class="hero-title">NOT another FAIR course</h1>
-  <p class="hero-sub">
-    We aim to provide the layer between FAIR guidance and a session you can run tomorrow: ready-made activities built on well-established resources such as RDMkit, FAIR Cookbook, Galaxy and more, for you to pick, adapt to your institution and run.
-  </p>
-  <p class="hero-note">It works in other fields too: swap the examples for ones from your own discipline.</p>
-  <div class="hero-cta">
-    <a href="{{ '/recommend/' | relative_url }}" class="btn btn-primary">→ Build a session</a>
-    <a href="{{ '/branding/' | relative_url }}" class="hero-link">or set it up for your institution</a>
+{%- comment -%}
+  The page is a stack of full-width bands (.band), alternating white and pale
+  blue, one subject per band. A band shows three cards at most and a button
+  to the full list. To add a section, copy a band and give it the next number.
+{%- endcomment -%}
+
+<!-- HERO: title screen, with the bridge the playbook is -->
+<section class="band band-tint hero">
+  <div class="hero-text">
+    <h1 class="hero-title">NOT another FAIR course</h1>
+    <p class="hero-tagline">{{ site.tagline }}</p>
+    <p class="hero-sub">
+      We aim to provide the bridge between FAIR guidance and a session you can run tomorrow: ready-made activities built on well-established resources such as RDMkit, FAIR Cookbook, Galaxy and more, for you to pick, adapt to your institution and run.
+    </p>
+    <p class="hero-note">It works in other fields too: swap the examples for ones from your own discipline.</p>
+    <div class="hero-cta">
+      <a href="{{ '/recommend/' | relative_url }}" class="btn btn-primary">Build a session</a>
+      <a href="{{ '/branding/' | relative_url }}" class="btn">Set it up for your institution</a>
+    </div>
+  </div>
+  {%- comment -%} What the playbook is, as a picture: the span an RDM professional crosses from FAIR guidance to FAIR practice.
+    Drawn by assets/js/pixel-icons.js (heroBridge); the names are text laid over it: one set into each wall, one tucked under the span. {%- endcomment %}
+  <div class="hero-bridge">
+    <div class="hero-bridge-scene">
+      <div data-pixel-hero-bridge></div>
+      <span class="hero-bridge-stone" data-side="left">FAIR guidance</span>
+      <span class="hero-bridge-you">RDM pro</span>
+      <span class="hero-bridge-span">This playbook's bridge</span>
+      <span class="hero-bridge-stone" data-side="right">FAIR practice</span>
+    </div>
   </div>
 </section>
 
-<!-- DIFFERENTIATOR -->
-<section class="diff">
+<!-- HOW IT WORKS -->
+<section class="band">
   <div class="diff-grid">
     <div class="diff-pillar">
-      <div class="diff-num">choose</div>
+      <div class="diff-num">1 Choose</div>
       <strong>Pick what fits</strong>
       <p>Answer four questions about who you're supporting, the scenario, the data and what the session needs to do. You get suggested modules and games, with the reason each one matched.</p>
     </div>
     <div class="diff-pillar">
-      <div class="diff-num">adapt</div>
+      <div class="diff-num">2 Adapt</div>
       <strong>Make it yours</strong>
       <p>Three ways: add your institution's details on the <a href="{{ '/branding/' | relative_url }}">set-up page</a>, download the PowerPoint and Word guide and edit them, or fork the kit and change it yourself.</p>
     </div>
     <div class="diff-pillar">
-      <div class="diff-num">deploy</div>
+      <div class="diff-num">3 Deploy</div>
       <strong>Run it locally</strong>
       <p>Facilitator scripts, slide decks and worked exercises – drawn from established resources. Walk in and deliver.</p>
     </div>
@@ -41,56 +62,63 @@ description: A facilitator's kit for RDM professionals running FAIR sessions –
 </section>
 
 <!-- JOURNEYS -->
-<section>
+<section class="band band-tint">
   <h2 class="section-head"><span class="section-num">01</span> Start from a ready-made journey</h2>
   <p class="muted">Paths through the modules for common situations. Pick the closest, or <a href="{{ '/recommend/' | relative_url }}">build your own</a>.</p>
-  <div class="journey-grid">
-    {% for journey in site.journeys %}
-      <a href="{{ journey.url | relative_url }}" class="card journey-card">
+  <div class="card-grid">
+    {% for journey in site.journeys limit: 3 %}
+      <a href="{{ journey.url | relative_url }}" class="card">
         <div class="module-number"><span class="pixel-icon" data-pixel-icon="journey" title="Journey"></span></div>
-        <strong>{{ journey.title }}</strong>
+        <strong class="card-title">{{ journey.title }}</strong>
         <span class="card-meta">{{ journey.scenario }}</span>
-        <div class="journey-cta">explore →</div>
+        <span class="card-cta">explore →</span>
       </a>
     {% endfor %}
   </div>
+  <p class="band-more"><a href="{{ '/journeys/' | relative_url }}" class="btn">All {{ site.journeys.size }} journeys</a></p>
 </section>
 
-<!-- THE PLAYBOOK -->
-<section>
-  <h2 class="section-head"><span class="section-num">02</span> What's in the playbook</h2>
-  <p class="muted">Modules, games and talking points. Use them on their own or together.</p>
-
-  <h3 class="grid-head">Modules</h3>
+<!-- MODULES -->
+<section class="band">
+  <h2 class="section-head"><span class="section-num">02</span> Modules</h2>
   <p class="muted">Sessions for researchers and students who need to make their data FAIR. Each has slides, a facilitator script and exercises, built on established FAIR resources.</p>
-  <div class="module-grid">
-    {% for mod in modules %}{% if mod.number < 10 %}{% include module-card.html mod=mod %}{% endif %}{% endfor %}
+  <div class="card-grid">
+    {% for mod in sessions limit: 3 %}{% include module-card.html mod=mod %}{% endfor %}
   </div>
+  <p class="band-more"><a href="{{ '/modules/' | relative_url }}" class="btn">All {{ sessions.size }} modules</a></p>
+</section>
 
-  <h3 class="grid-head">Games and engagement activities</h3>
+<!-- GAMES -->
+<section class="band band-tint">
+  <h2 class="section-head"><span class="section-num">03</span> Games and engagement activities</h2>
   <p class="muted">For people who don't care about FAIR yet. Run one as a drop-in stand in a faculty foyer, at a lab meeting or as a module warm-up. Each has a run-sheet and printable handouts.</p>
-  <div class="act-grid">
+  <div class="card-grid">
     {%- assign acts = site.activities | sort: 'title' -%}
-    {%- for a in acts %}
+    {%- for a in acts limit: 3 %}
     <a class="card act-tile" href="{{ a.url | relative_url }}">
       <div class="module-number"><span class="pixel-icon" data-pixel-icon="dice" title="Game"></span></div>
-      <strong>{{ a.title }}</strong>
+      <strong class="card-title">{{ a.title }}</strong>
       <p class="muted">{{ a.summary }}</p>
       {% if a.time %}<dl class="act-tile-meta"><div><dt>Time</dt><dd>{{ a.time }}</dd></div></dl>{% endif %}
     </a>
     {%- endfor %}
   </div>
+  <p class="band-more"><a href="{{ '/activities/' | relative_url }}" class="btn">All {{ acts.size }} games</a></p>
+</section>
 
-  <h3 class="grid-head">Talking points</h3>
+<!-- TALKING POINTS -->
+<section class="band">
+  <h2 class="section-head"><span class="section-num">04</span> Talking points</h2>
   <p class="muted">For RDM professionals: what to say, and what works, with students, PIs, decision-makers and your own team.</p>
-  <div class="module-grid">
-    {% for mod in modules %}{% if mod.number >= 10 %}{% include module-card.html mod=mod %}{% endif %}{% endfor %}
+  <div class="card-grid">
+    {% for mod in talking limit: 3 %}{% include module-card.html mod=mod %}{% endfor %}
   </div>
+  <p class="band-more"><a href="{{ '/talking-points/' | relative_url }}" class="btn">All {{ talking.size }} talking points</a></p>
 </section>
 
 <!-- MAKE IT YOURS -->
-<section id="make-it-yours">
-  <h2 class="section-head"><span class="section-num">03</span> Make it yours</h2>
+<section class="band band-tint" id="make-it-yours">
+  <h2 class="section-head"><span class="section-num">05</span> Make it yours</h2>
   <p class="muted">Add your institution's details once on the <a href="{{ '/branding/' | relative_url }}">set-up page</a> and the materials you download or present carry them.</p>
   <div class="yours-grid">
     <div class="yours-step">
@@ -117,7 +145,8 @@ description: A facilitator's kit for RDM professionals running FAIR sessions –
 
 <!-- ON TOUR -->
 {%- assign visits = site.data.visits -%}
-<section id="on-tour">
-  <h2 class="section-head"><span class="section-num">04</span> On tour</h2>
-  <p class="muted">Next: {% for v in visits.confirmed.places %}{{ v.city }}{% unless forloop.last %}{% if forloop.rindex == 2 %} and {% else %}, {% endif %}{% endunless %}{% endfor %}, {{ visits.confirmed.window | split: ' – ' | first }}. <a href="{{ '/events/' | relative_url }}">Events and news →</a></p>
+<section class="band" id="on-tour">
+  <h2 class="section-head"><span class="section-num">06</span> On tour</h2>
+  <p class="muted">Next: {% for v in visits.confirmed.places %}{{ v.city }}{% unless forloop.last %}{% if forloop.rindex == 2 %} and {% else %}, {% endif %}{% endunless %}{% endfor %}, {{ visits.confirmed.window | split: ' – ' | first }}.</p>
+  <p><a href="{{ '/events/' | relative_url }}" class="btn">Events and news</a></p>
 </section>
