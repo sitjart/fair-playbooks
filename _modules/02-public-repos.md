@@ -110,8 +110,6 @@ session:
           prompt: "Accession numbers aren't always easy to find in a paper"
   - title: "Read the metadata: what only you can provide"
     minutes: "25–35"
-    checkpoint: true
-    cut: "If short of time, skip the hands-on part and talk through one SDRF row together."
     principles: ["F2", "R1", "R1.3", "I1"]
     script: "Now the metadata. This is where most of the FAIR work happens, and where it can go wrong. ArrayExpress uses a standard called MAGE-TAB, with two files. The IDF covers information about the study: title, authors, design and protocols. The SDRF is a spreadsheet with one row per sample stating its characteristics, and links to its raw files. Rich metadata means more than a title and a date: it can include organism, tissue, disease, treatment, time points, and any confounders you recorded. It's also what makes the data findable. Search for synovial macrophage rheumatoid arthritis and you find this dataset because those words are in its metadata. Using a community format means tools and other databases can read it and compare it with datasets from around the world. Ontologies can sound daunting. They're dictionaries of terms a community has agreed on. If you describe the disease with a term from a disease ontology, such as rheumatic disease, your dataset can be merged with others that use the same term, without anyone having to map between different synonyms."
     tip: "Give pairs 2–3 minutes before opening it up. If the venue's network blocks [ArrayExpress](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/) or [OLS](https://www.ebi.ac.uk/ols4/), talk the room through one SDRF row on your own screen. FAIR checks mostly test the metadata, not the data itself: a dataset can tick every box and still be hard to reuse. This exercise is where people find that out, so give it its full time."
@@ -172,7 +170,6 @@ session:
           options: ["Protocols", "Software versions", "Reference genome", "A licence"]
   - title: "Build your metadata spreadsheet"
     minutes: "40–50"
-    cut: "If short of time, show the columns together and send the template afterwards."
     script: "Everything we've talked about, the rich metadata, the controlled terms, the batch information, has to come from somewhere. It comes from a spreadsheet you fill in while you run your experiment. In ArrayExpress, that spreadsheet becomes the SDRF and IDF files, which you generate through the Annotare submission tool. Bioinformaticians who analyse RNA-seq regularly ask for these."
     tip: "Start from the SDRF file and let people add what they think is missing."
     slides:
@@ -201,7 +198,6 @@ session:
             - "Start the spreadsheet when you design the experiment"
   - title: "Where it goes wrong"
     minutes: "50–60"
-    checkpoint: true
     script: "A common failure is leaving FAIR to the end. The data is deposited the week before the paper goes in, under time pressure, with whatever metadata can be scraped together. Batch information is gone. The SDRF is incomplete. The data and scripts aren't in the place you thought you had put them. The fix is to keep a metadata spreadsheet like a lab notebook. Start it on day one and add to it as you go. By the time you submit, it's already done."
     tip: "People may laugh at starting on day one: it rarely happens. Ask the room what would make it possible in their lab, and let them think about it. At the end, point people to your preferred repository, and to [FAIRsharing](https://fairsharing.org) for other data types."
     slides:
@@ -281,7 +277,7 @@ Before the session, check that [ArrayExpress](https://www.ebi.ac.uk/biostudies/a
 
 **The room doesn't work with sequencing data.** Name their repository and say the structure is the same. Spend less time on RNA-seq and more on who does what.
 
-**The metadata exercise runs long.** Cap the discussion and move on. The "Where it goes wrong" step is a checkpoint.
+**The metadata exercise runs long.** Cap the discussion and move on, so there is still time for the "Where it goes wrong" step.
 
 **"The repository does it all for me."** Use the SDRF: the curators help, but the researcher still has to record the batch, the covariates and the provenance at the bench.
 

@@ -32,7 +32,6 @@ sources:
 session:
   - title: "It's not too late"
     minutes: "0–10"
-    cut: "Skip the horror stories; keep the reassurance."
     script: "Welcome. If you're here, you probably have data that isn't as FAIR as you'd like, and this session is for you. We won't dwell on how you should have started. We'll look at what is realistic from where you are now. Look at this lifecycle and imagine joining it at the very end, after everything has gone wrong. Sound familiar? I picked the worst case on purpose. You've probably already done some things right, such as a methods section or a key to your columns. Being late is normal."
     tip: "Make the reassurance the main message of this step, even when short of time. Run the poll for the use cases. Ask for hands and click each option (or press its number) to count. The result tells you which examples to lean on later. Invite one or two horror stories and keep them light."
     slide:
@@ -46,7 +45,6 @@ session:
         credit: "“Imaging Data Lifecycle”, NFDI4BIOIMAGE Consortium (2024): NFDI4BIOIMAGE data management illustrations by Henning Falk, Zenodo, [https://doi.org/10.5281/zenodo.14186100](https://doi.org/10.5281/zenodo.14186100), CC-BY 4.0"
   - title: "Where are you on the lifecycle?"
     minutes: "10–20"
-    cut: "Cover only the stages people in the room are at."
     principles: ["R1.2"]
     script: "Wherever you join the lifecycle, some things are still realistic and some are hard or impossible to recover. Let's go stage by stage. If you're at planning, you're not late at all. At collecting, the person who gathered the data can still explain it, so capture that now. If you share processed data or results without explaining what was done, share the raw data instead, because an undocumented transformation is worse than none."
     tip: "Count hands for each stage first, then spend your time on the stages people in the room are at. Look up each stage in the lifecycle reference table below. If you have time, try a variant. Each person starts from their own stage, goes back to Planning, and works forward through what they skipped, listing what they can still recover."
@@ -59,8 +57,6 @@ session:
         options: ["Planning", "Collecting", "Processing", "Analysing", "Preserving", "Sharing", "Reusing"]
   - title: "Before you start"
     minutes: "20–25"
-    optional: true
-    cut: "Set as take-home."
     script: "A few questions before deciding what to do. Work on your own dataset, or a realistic one if you don't have it to hand. Metadata only, or the data too? Could you describe it to someone else? What metadata already exists? Sequencing providers and core facilities often supply some. Who owns it, and who can you still contact? Are there any legal or ethical limits? And where will it go?"
     tip: "This works as individual work, in pairs or as a take-home. Make sure people understand that FAIR is not the same as open. Before the session, check whether the project already has a data management plan (ask your research office or look in [DMPonline](https://dmponline.dcc.ac.uk)). It often answers half of these questions. Point people to <a href='https://rdmkit.elixir-europe.org/data_management_plan'>RDMkit on data management plans</a> and the <a href='https://ds-wizard.org'>Data Stewardship Wizard</a>."
     slide:
@@ -76,7 +72,6 @@ session:
         credit: "“Datasets Anonymous”, NFDI4BIOIMAGE Consortium (2024): NFDI4BIOIMAGE data management illustrations by Henning Falk, Zenodo, [https://doi.org/10.5281/zenodo.14186100](https://doi.org/10.5281/zenodo.14186100), CC-BY 4.0"
   - title: "Triage: quick wins vs deeper retrofit"
     minutes: "25–30"
-    checkpoint: true
     principles: ["F1", "F2", "R1.1"]
     script: "With limited time, the most useful skill is triage. What gives the most FAIRness for the least effort? A few minutes buys a DOI from a generalist repository, keywords, a named licence and a list of what your abbreviations mean. Days of work buy a domain repository, a community metadata standard, ontology mapping and a full provenance chain. Remember that depositing in a repository does most of the work of making data findable and accessible for you, through identifiers, indexing and download."
     tip: "This is the core of the session. Keep it even when you are very short of time."
@@ -89,7 +84,6 @@ session:
       prompt: "Start with the minutes"
   - title: "Minimum Viable FAIR"
     minutes: "30–35"
-    checkpoint: true
     principles: ["F1", "A1.1", "I2", "R1.1"]
     script: "When you can't do full FAIR, aim for four things. Get a persistent identifier from a repository. Make it downloadable from its record, or say clearly how to request it if it must be restricted. Use standard terms, or at least define your own terms clearly. Give enough metadata to show where the data came from, plus a licence. That won't make the dataset fully FAIR, but it will make it FAIR enough. Then turn it round. If you were the one reusing this dataset, what would you need?"
     tip: "Let the room build the minimum from a reuser's point of view before you confirm the four actions. People accept it more readily when they get there themselves."
@@ -103,7 +97,6 @@ session:
       prompt: "If you were reusing this dataset, what would you need?"
   - title: "Your priority worksheet"
     minutes: "35–50"
-    cut: "Run the persistent-ID case as a whole-group discussion only."
     principles: ["F1", "R1.2"]
     script: "Take the four Minimum Viable FAIR actions and rate each one for your own dataset as a priority, a quick win or not possible. Let's do two together. A persistent ID is almost always possible, because a generalist repository mints a DOI in minutes. Provenance for legacy data is the hard one. Sometimes nothing can be recovered, and then deciding not to share is a legitimate outcome."
     tip: "After the pairs have compared, count hands for each person's top priority and talk through the most popular one. Group people by use case, or let them work alone on their own dataset. Use the FAIR mapping below to answer questions about specific principles; don't present it."
@@ -117,7 +110,6 @@ session:
         options: ["A persistent ID", "An open format", "Your terms, defined", "A README and a licence"]
   - title: "Who can help here"
     minutes: "50–55"
-    cut: "Show the slide; don't discuss it."
     script: "You don't have to do this alone. These are the people to contact at this institution for each kind of gap."
     tip: "Fill in your institution profile before the session so these lines show your own services."
     slide:
@@ -130,7 +122,6 @@ session:
         - "Everything else: <span class='repo-slot' data-profile-team>[ set up your institution profile ]</span>"
   - title: "Better, not perfect"
     minutes: "55–60"
-    cut: "Skip discussion; keep the commitment."
     script: "Sometimes you won't have the time, information or resources to be perfectly FAIR, and that's fine. Nearly every principle has a minimum for this situation. FAIR enough is better than unFAIR. Before you leave, tell us one quick win you'll do this week."
     tip: "Say it as a statement of values rather than reading out a list. Going round the room for commitments makes them more likely to happen."
     slide:

@@ -547,18 +547,17 @@
       if (session.length) {
         if (!slot) children.push(heading('The session plan', D.HeadingLevel.HEADING_1));
         var span = function (t) { var e = document.createElement('span'); e.textContent = t; return e; };
-        var rows = [{ header: true, cells: ['Step', 'Time', 'If you need to cut'].map(span) }];
+        var rows = [{ header: true, cells: ['Step', 'Time'].map(span) }];
         session.forEach(function (st, i) {
           var full = minutesOf(st.minutes);
-          var cells = [(i + 1) + '. ' + asText(st.title) + (st.optional ? ' (optional)' : ''), full ? full + ' min' : ''];
-          cells.push((st.checkpoint ? 'Never cut. ' : '') + (st.cut ? asText(st.cut, p) : ''));
+          var cells = [(i + 1) + '. ' + asText(st.title), full ? full + ' min' : ''];
           rows.push({ header: false, cells: cells.map(span) });
         });
         children.push(table(rows));
         children.push(heading('Running the session', D.HeadingLevel.HEADING_1));
         session.forEach(function (st, i) {
           var mins = minutesOf(st.minutes);
-          children.push(heading((i + 1) + '. ' + asText(st.title) + (mins ? '  (' + mins + ' min' + (st.optional ? ', optional' : '') + ')' : ''), D.HeadingLevel.HEADING_2));
+          children.push(heading((i + 1) + '. ' + asText(st.title) + (mins ? '  (' + mins + ' min)' : ''), D.HeadingLevel.HEADING_2));
           if (st.script) children.push(labelled('Say:', asText(st.script, p)));
           if (st.tip) children.push(labelled('Tip:', runs(parse(st.tip, p))));
           slidesOf(st).forEach(function (sl) {

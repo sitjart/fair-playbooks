@@ -105,7 +105,7 @@ layout: default
       {%- assign parts = step.minutes | split: '–' -%}
       {%- include step-kind.html step=step -%}
       <tr>
-        <td>{{ forloop.index }}. {{ step.title }}{% if step.optional %} <span class="fac-optional">optional</span>{% endif %}</td>
+        <td>{{ forloop.index }}. {{ step.title }}</td>
         <td>{% if parts.size >= 2 %}{{ parts[1] | plus: 0 | minus: parts[0] }} min{% endif %}</td>
         <td>{% if step_kind %}<span class="fac-check"><span class="pixel-icon" data-pixel-icon="flag"></span>{{ step_kind }}</span>{% endif %}</td>
       </tr>
@@ -128,7 +128,6 @@ layout: default
           <h3 class="fac-step-title">{{ step.title }}</h3>
           {%- include step-kind.html step=step -%}
           {%- if step_kind %}<span class="fac-check"><span class="pixel-icon" data-pixel-icon="flag"></span>{{ step_kind }}</span>{% endif %}
-          {%- if step.optional %}<span class="fac-optional">Optional</span>{% endif %}
           {%- if step.minutes -%}
             {%- assign parts = step.minutes | split: '–' -%}
             {%- if parts.size >= 2 -%}

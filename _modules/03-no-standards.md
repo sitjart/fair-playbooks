@@ -35,7 +35,6 @@ benefit: "Start your next spreadsheet so that someone else, including your futur
 session:
   - title: "Why spreadsheets need attention"
     minutes: "0–5"
-    cut: "Read the four risks without opening a discussion."
     script: "Welcome. This is a hands-on session on making spreadsheet data FAIR, particularly when there's no dedicated repository for your kind of data, so a well-built spreadsheet has to do a lot of the work itself. By the end you'll be able to spot common problems in spreadsheets, apply Tidy Data, name the three kinds of metadata you need, and know what to weigh up when there's no repository to share your data in. Spreadsheets are the most common way research data first gets entered. Unlike a database, they don't enforce any structure. That makes them flexible, and it makes them risky. Poor naming and missing metadata hurt findability. Proprietary formats and hidden formatting, such as colour and merged cells, hurt accessibility. Inconsistent dates and free text hurt interoperability. Missing provenance hurts reuse."
     tip: "Introduce yourself and say why your organisation is running this, for example as part of its RDM support programme. By spreadsheet we mean any tabular format: Excel, Google Sheets, CSV or TSV."
     slides:
@@ -53,7 +52,6 @@ session:
         prompt: "Think of one spreadsheet you use now. Keep it in mind for the session."
   - title: "Where your data comes from"
     minutes: "5–10"
-    cut: "Show the sources in one pass and skip the questions."
     script: "Before you can fix a spreadsheet, you need to know where its data came from, because each source has its own risks: output from equipment, in a proprietary or a text format; online survey tools; specialist data-collection software; manual entry; existing or published data; and lab notebooks. Which of these do you recognise? Whatever the source, four rules apply. Understand where your data comes from. Always keep the original copy. Agree common ways of working within your team. And record every transformation, ideally in code rather than by hand."
     tip: "Ask the room which routes they use; it tells you which examples to lean on later. Questions for each source: equipment output may need converting from a proprietary format. Survey tools (Google or Microsoft Forms): are the column headings long, and how are multiple-choice answers stored? Data-collection software such as ODK: where does the data go, and does it record who entered it? Manual entry: is the sheet built with validation, and do you know who typed what? Existing or published data and lab notebooks: is it in a usable, Tidy shape?"
     slides:
@@ -85,8 +83,6 @@ session:
             text: "Record every change: renamed columns, recoded or derived variables. Prefer code (R, Python) to manual edits, and keep the code with the data."
   - title: "What can you do with this data?"
     minutes: "10–20"
-    checkpoint: true
-    cut: "If short of time, cap the feedback at 3 minutes."
     script: "In pairs, you have five minutes. Look at this table and list every problem you can find, and what would need to change before someone else could reliably reuse it. … Let's hear one problem from each of two or three pairs. … Now the answers. The resolution column contains 512x512, which isn't a resolution at all. It's most likely the image size in pixels, entered in the wrong column. It looks plausible and it's wrong. The organism column mixes a scientific name with common names, Drosophila, fly and mouse. Pick one convention and use it everywhere. And drug1 and drug2 mean nothing to anyone outside the original team, which is a clear case for a data dictionary. None of these fixes needs special software. They're conventions. Making a spreadsheet FAIR is mostly about consistency and agreement."
     tip: "Hand out the table (below) and keep the answers back until after the exercise. Set a visible five-minute timer. Prompt stuck pairs with: what does 512x512 mean in the Resolution column? Can you tell what drug1 and drug2 are? The table is imaging data, but participants don't need imaging expertise to spot the problems. You can swap in a messy table from your own institution, keeping the same kinds of problem. For a longer, hands-on version, use the original [Data Carpentry](https://datacarpentry.org) messy spreadsheet instead (see Participant materials)."
     slide:
@@ -121,7 +117,6 @@ session:
         prompt: "None of these fixes needs special software. They're conventions."
   - title: "What good looks like"
     minutes: "20–30"
-    cut: "Skim the list of bad habits; keep Tidy Data and the dos and don'ts in full."
     script: "Here are ten habits that make a spreadsheet hard to use. Most explain themselves. Two are worth pausing on. Missing values: a blank cell, minus 9999 and N/A are different things to software, even if a person reads them the same way. And colour, fonts, bold and italics carry meaning for a person but are invisible to software, and not everyone can see them, for example people with colour blindness or anyone with a black-and-white printout. Tidy Data gives three rules. Each row is one observation, each column is one variable, and each cell holds one value. A Tidy table can be read by software as it is, grows cleanly as you add rows, and keeps filtering, joining and analysis predictable. Two more don'ts. Don't record data in cell comments, because software can't read them. And don't mix raw and processed data in the same file, because nobody can tell which values are the originals."
     tip: "The ten bad habits and the dos and don'ts are listed under Participant materials. Read the bad habits quickly. If time allows, ask whether any of them are true of a spreadsheet people use now."
     slides:
@@ -177,8 +172,6 @@ session:
               - "Use special characters in headers or file names"
   - title: "Fix the table"
     minutes: "30–40"
-    checkpoint: true
-    cut: "If short of time, fix two columns instead of the whole table."
     script: "Let's use what we've just seen. Go back to the table from the exercise. In pairs, rewrite it so it's Tidy and consistent: one convention for names, one date format, clear column headers, and every value in the right column. Some things you can fix yourselves. Some you can't, because only the person who collected the data knows. Mark those as missing and write down the question you'd ask them. … Here's one way to do it. The organism names are consistent, the dates are ISO 8601, the headers have no spaces, and 512x512 has moved to its own column for image size. Three things we couldn't fix: which microscope was used, whether actin in the last row is actin-GFP, and what drug1 and drug2 are. Those go back to whoever collected the data, and drug1 and drug2 get defined in the data dictionary, which is next."
     tip: "Paper and pen work fine; people don't need to type. Expect different answers for column names and file names, which is fine as long as they're consistent. The point to reach: some fixes are conventions you can apply, and some information is lost unless it was recorded at the time. The cleaned version on the answers slide is one possible answer written for this playbook, not part of the EuroBioimaging material."
     slides:
@@ -212,8 +205,6 @@ session:
         prompt: "Some fixes are conventions. Some information is lost unless someone recorded it."
   - title: "Build it FAIR from the start"
     minutes: "40–50"
-    checkpoint: true
-    cut: "If short of time, cover technical and provenance metadata in full and summarise discovery metadata in one sentence."
     script: "This is the main message of the session. Design your table before you collect a single row. Collect data straight into that Tidy structure. Analyse from a flat copy and keep wide or pivoted views separate. Then when it's time to share, the table is already FAIR and sharing is quick. Every FAIR spreadsheet needs three kinds of metadata. Technical metadata describes the table itself. This is the data dictionary: for each column, its name, type, unit, description and allowed values. Spell out any in-house abbreviations, and define your missing-value code once and use it everywhere. Provenance metadata describes how the data was produced: renamed variables, recoded values, derived columns and quality-control steps. Prefer scripted changes in R or Python over manual edits in Excel, because a script can be rerun and checked. If you use an AI tool to clean or transform data, record exactly what it changed. Discovery metadata lets people find and cite the dataset: title, creator, description, licence and identifiers. Fill it in before the data is public; it costs little now. Use international standards where you can: ISO 8601 for dates, standard units, recognised country codes. You can keep all this in a README file, a README tab in the workbook, or a formal package such as Frictionless Data or RO-Crate."
     tip: "Optional discussion: how much of your work is cleaning up a spreadsheet just before submission or publication? Walk through the example data dictionary (below): sample_id, treatment, collection_date and value. For provenance, name the four things to record: renamed variables, recoded values, derived variables and quality-control steps. The source slides use MedDRA as a vocabulary example; use one closer to your audience, and point them to [FAIRsharing](https://fairsharing.org) to find theirs."
     slides:
@@ -297,7 +288,6 @@ session:
               - "Vocabularies: check [FAIRsharing](https://fairsharing.org) for your discipline's standard (e.g. MedDRA)"
   - title: "Going public with no dedicated repository"
     minutes: "50–55"
-    cut: "Show the four points; drop the discussion."
     script: "What do you do when there's no discipline repository for your data? A few things to weigh up. Ask your institution's data lead where to host it; many institutions have their own repository and experts who have already thought this through. Find the data management plan. Ideally there's one before collection starts, and if it's written properly it says where the data will be shared. Anonymise data before publishing it. And watch out for export control: hosting data with an external service can move it abroad without anyone intending to. If your institution doesn't have a repository, a journal may recommend a general repository for data that supports a paper; otherwise look in FAIRsharing for a suitable one. No dedicated repository still means the same technical, provenance and discovery metadata, wherever the data ends up."
     tip: "If someone is required to use a particular repository, their institutional policy comes first. Journals sometimes recommend a general repository for data that supports a paper."
     slides:
@@ -312,7 +302,6 @@ session:
         prompt: "Do you know where your data would go? Hands up if you do."
   - title: "Challenges and wrap-up"
     minutes: "55–60"
-    cut: "Read the takeaways and run challenges and failings as one short discussion, or skip it."
     script: "Some challenges you may meet. No dedicated RDM support: templates, checklists and automation take some of the load off researchers. Resistance to change: framing this as protecting your future self works better than compliance. Getting FAIR into postgraduate training, even assessing how FAIR a project's data is, helps in the long run. And AI tools for cleaning data raise provenance questions, so record any use and avoid changes you can't reproduce. Failing is a good way to learn. Four common ones: we'll tidy it up before we publish; the undocumented VLOOKUP; we know what drug1 means; and one workbook doing every job, with raw data, cleaned data and a pivot table in one file and no way to tell which is the source. Does anyone want to share an anonymised example from their own work where this went wrong? To finish: name one thing you'll change in your next spreadsheet."
     tip: "If someone says it isn't worth the time, don't argue in the abstract. A FAIR spreadsheet protects their own ability to reuse the data, supports citation and credit, saves fixing a messy spreadsheet later, and supports research integrity. Ask whether a reanalysis of theirs was ever blocked by poor documentation. Send the data dictionary template and the resources afterwards."
     slides:

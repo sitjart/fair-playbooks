@@ -79,7 +79,6 @@ session:
           - "Not just a checklist: principles you apply with judgement and tools"
   - title: "Where to go next"
     minutes: "15–20"
-    checkpoint: true
     script: "Don't try to cover everything here. These are the places to go for more."
     slide:
       headline: "Where to go next"

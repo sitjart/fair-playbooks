@@ -292,7 +292,6 @@ session:
       - headline: "FAIR is not extra work – it is the work that saves you time, strengthens your papers, and improves your chances of funding."
   - title: "Turning FAIR into action"
     minutes: "55–60"
-    checkpoint: true
     slides:
       - headline: "Turning FAIR into action"
         intro: "📂 Plan"

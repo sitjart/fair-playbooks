@@ -265,7 +265,7 @@ footer a:hover { text-decoration-thickness: 3px; }
 /* ─── 4.2 Tag: a small flat block ─────────────────────────────────────── */
 /* A fact about the thing it sits on: its kind, version, status or time.
    No outline and no shadow, so it never looks clickable. */
-.badge, .status-chip, .fac-time, .fac-pill, .fac-optional,
+.badge, .status-chip, .fac-time, .fac-pill,
 .secondary-band, .diff-num, .callout > strong:first-child,
 .brand-form legend {
   display: inline-block; padding: 0.3rem 0.55rem; background: var(--ink); color: #fff;
@@ -274,8 +274,8 @@ footer a:hover { text-decoration-thickness: 3px; }
 }
 /* Pale tag: reference details (time, FAIR principle codes, a fair match) */
 .fac-time, .fac-pill, .secondary-band[data-tone="good"] { background: var(--tint); color: var(--ink); }
-/* Dashed tag: not finished, or optional (the same dashes as an optional step) */
-.status-chip, .fac-optional, .secondary-band[data-tone="soft"] { background: none; color: var(--muted); outline: 2px dashed currentColor; outline-offset: -2px; }
+/* Dashed tag: not finished yet, or a weaker match */
+.status-chip, .secondary-band[data-tone="soft"] { background: none; color: var(--muted); outline: 2px dashed currentColor; outline-offset: -2px; }
 /* On a dark box, tags turn white and a button's outline and shadow go deep navy */
 .primary-card .btn { border-color: var(--ink-deep); box-shadow: 4px 4px 0 var(--ink-deep); }
 .primary-card :is(.badge, .secondary-band) { background: #fff; color: var(--ink); }

@@ -56,7 +56,6 @@ Edit the `session:` once and they all update. A module without a `session:` has 
 session:
   - title: "Triage: quick wins vs deeper retrofit"
     minutes: "23–28"          # cumulative range; the page shows the duration (5 min)
-    cut: "Never cut."         # how to shorten the step; shown in the Word guide
     principles: ["F1", "R1.1"] # facilitator reference only, never on slides
     script: "..."             # what the facilitator says (slide notes + guide)
     tip: "..."                # facilitator tip

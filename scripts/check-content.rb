@@ -132,8 +132,7 @@ Dir['_modules/*.md'].each do |f|
   end
 
   # Step times are ranges with an en dash, "25–35", that follow on from each
-  # other from 0 and end at the module's duration. Optional steps at the end
-  # are extras beyond the duration. (See about/write-a-module.md.)
+  # other from 0 and end at the module's duration. (See about/write-a-module.md.)
   # Rounding to 5 minutes is editorial advice, not a rule, so an odd length is
   # a warning for the author to consider, never a failure.
   steps = fm['session'] || []
@@ -152,13 +151,10 @@ Dir['_modules/*.md'].each do |f|
     fail!(f, "#{label}: starts at #{from}, but the step before ends at #{clock}") if clock && from != clock
     $warnings << "#{f}: #{label} lasts #{to - from} min; consider rounding to 5" unless (to - from) % 5 == 0
     clock = to
-    core_end = to unless st['optional']
   end
-  # The duration is where the last step ends, not counting optional extras at the end
-  if clock && core_end && fm['duration']
-    trailing_optional = steps.reverse.take_while { |st| st['optional'] }.any?
-    ends = trailing_optional ? core_end : clock
-    problem(f, 'duration', "steps end at #{ends} min but `duration` says #{fm['duration']}") unless ends == fm['duration']
+  # The duration is where the last step ends
+  if clock && clock > 0 && fm['duration']
+    problem(f, 'duration', "steps end at #{clock} min but `duration` says #{fm['duration']}") unless clock == fm['duration']
   end
 
   each_slide(steps) do |sl, where|
