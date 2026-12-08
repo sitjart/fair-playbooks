@@ -1,0 +1,162 @@
+{%- comment -%}
+  Every style of the live slides. Used by the slide page (_layouts/present.html)
+  and by the module builder's preview (builder-preview.html), so a slide looks
+  the same in both.
+{%- endcomment -%}
+  <style>
+    :root {
+      /* Same token names as assets/css/site.css section 1 (profile overrides
+         --ink, --accent, --on-accent, --accent-on-dark at runtime). */
+      --ink:#023452; --accent:#f47d20; --on-accent:#023452; --accent-on-dark:#f47d20; --link:#026a91; --mid:#037eab; --pop:#4dd9ef; --light:#9bcbdd;
+      --text:#0f2233; --muted:#4a6577;
+      --soft: color-mix(in srgb, var(--accent) 12%, #fff); --soft-ink: color-mix(in srgb, var(--accent) 55%, #000);
+      --display:'Lato',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace; --pixel:'Press Start 2P','JetBrains Mono',monospace;
+    }
+    .reveal { font-family: var(--display); color: var(--text); font-size: 32px; }
+    .reveal .slides { text-align: left; }
+    .reveal .slides section { height: 100%; }
+    .reveal strong { color: var(--ink); }
+    .reveal em { color: var(--link); font-style: normal; font-weight: 700; }
+
+    /* Pixel ground along the bottom of every slide (replaces the circles) */
+    .dots { position: absolute; left: 0; right: 0; bottom: 0; height: 0.42em; pointer-events: none;
+      background: linear-gradient(to bottom, var(--light) 0 22%, var(--mid) 22% 64%, var(--ink) 64% 80%, var(--mid) 80%); }
+    .dots i { display: none; }
+    /* Game HUD, top right of content slides */
+    .s-hud { position: absolute; top: 5em; right: 4.4em; z-index: 2; font-family: var(--pixel); font-size: 0.32em; letter-spacing: 0.04em; color: var(--muted); text-transform: uppercase; }
+    .s-hud b { color: var(--ink); font-weight: 400; }
+    /* The step's FAIR principles: quiet, above the footer line, never the headline */
+    .s-fair { position: absolute; left: 2.6em; right: 2.6em; bottom: 0.9em; z-index: 2; margin: 0; font-size: 0.55em; line-height: 1.3; color: var(--muted); }
+    .s-fair b { color: var(--ink); font-weight: 700; }
+    /* Title slide: stars and PRESS START */
+    section.title { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' shape-rendering='crispEdges'%3E%3Cg fill='%239bcbdd'%3E%3Crect x='14' y='12' width='3' height='3'/%3E%3Crect x='96' y='30' width='3' height='3' opacity='.5'/%3E%3Crect x='150' y='8' width='3' height='3' opacity='.7'/%3E%3Crect x='60' y='70' width='3' height='3' opacity='.4'/%3E%3Crect x='128' y='92' width='3' height='3'/%3E%3Crect x='30' y='104' width='3' height='3' opacity='.6'/%3E%3C/g%3E%3C/svg%3E"); }
+    .t-start { margin: 1.6em 0 0; font-family: var(--pixel); font-size: 0.42em; letter-spacing: 0.06em; color: var(--accent-on-dark); animation: blink 1.1s steps(2) 3; }   /* blinks 3 times, then stays: WCAG 2.2.2 */
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .t-start { animation: none; } }
+    /* Session complete slide */
+    .lc-wrap { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.5em; }
+    .lc-star { width: 3.2em; height: 3.2em; display: block; }
+    .lc-star svg { width: 100%; height: 100%; display: block; }
+    .lc-title { font-family: var(--pixel); font-size: 1.15em; line-height: 1.5; color: #fff; margin: 0.3em 0 0; }
+    .lc-sub { color: rgba(255,255,255,.85); font-size: 0.75em; max-width: 26em; margin: 0; }
+    .lc-ask { margin: 0.8em 0 0; display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 900; font-size: 0.8em; padding: 0.5em 1.1em; }
+
+    .s-wrap { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0.6em 1.6em 0 1.6em; }
+    .s-grid { display: grid; grid-template-columns: 1fr; gap: 1.2em; align-items: center; }
+    .s-grid.two { grid-template-columns: 1fr 1fr; gap: 1em; }
+    .s-grid.two .s-head { font-size: 1.7em; }
+    .s-head { font-family: var(--display); font-weight: 900; font-size: 2.1em; line-height: 1.04; letter-spacing: -0.025em; color: var(--ink); margin: 0 0 0.45em; max-width: 13em; text-transform: none; }
+    .s-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45em; }
+    .s-lines li { font-size: 0.95em; line-height: 1.3; padding-left: 1.1em; position: relative; }
+    .s-lines li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 0.5em; height: 0.5em; border-radius: 0; background: var(--accent); }
+    .s-lines.dense li { font-size: 0.75em; }
+    .s-prompt { display: inline-block; margin: 1em 0 0; background: var(--ink); color: #fff; font-weight: 700; font-size: 0.8em; padding: 0.5em 1em; border-radius: 999px; }
+    .s-fig { margin: 0; }
+    .s-fig img { width: 100%; max-height: 74vh; object-fit: contain; border-radius: 16px; display: block; }
+    .s-fig figcaption { font-size: 0.32em; color: var(--muted); margin-top: 0.5em; line-height: 1.35; }
+
+
+    /* Hands-up poll: the facilitator counts, the bars fill live */
+    .poll { margin-top: 0.7em; }
+    /* Links on the dark blocks: white and underlined, never the dark link colour */
+    .s-prompt a, .poll-q a, .s-table th a, .task-top a, section.title a { color: #fff; text-decoration: underline; text-underline-offset: 0.15em; }
+    .poll-q { display: inline-block; margin: 0 0 0.5em; background: var(--ink); color: #fff; font-weight: 700; font-size: 0.8em; padding: 0.45em 1em; border-radius: 999px; }
+    .poll-opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35em; }
+    .poll-opt { width: 100%; display: grid; grid-template-columns: 1.6em 11em 1fr 2.2em; align-items: center; gap: 0.5em; background: none; border: 0; padding: 0.15em 0; font: inherit; font-size: 0.72em; color: var(--text); text-align: left; cursor: pointer; }
+    .poll-opts.dense .poll-opt { font-size: 0.55em; }
+    .s-grid.two .poll-opt { grid-template-columns: 1.6em 8em 1fr 1.6em; font-size: 0.62em; }
+    .poll-key { width: 1.6em; height: 1.6em; border-radius: 0; font-family: var(--pixel); font-size: 0.6em; display: grid; place-items: center; background: var(--light); color: var(--ink); font-weight: 900; font-size: 0.8em; }
+    .poll-label { font-weight: 700; line-height: 1.15; }
+    .poll-bar { height: 0.9em; background: #eef3f6; border: 2px solid var(--ink); overflow: hidden; }
+    .poll-bar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--light) 0 0.55em, transparent 0.55em 0.7em); border-radius: 0; transition: width .35s ease; }
+    .poll-opt.lead .poll-bar i { background: repeating-linear-gradient(90deg, var(--accent) 0 0.55em, transparent 0.55em 0.7em); }
+    .poll-opt.lead .poll-key { background: var(--accent); color: var(--on-accent); }
+    .poll-count { font-family: var(--pixel); font-size: 0.6em; font-weight: 600; text-align: right; }
+    .poll-opt:hover .poll-bar { background: #e2ecf1; }
+    .poll-foot { margin: 0.6em 0 0; font-size: 0.4em; color: var(--muted); }
+    .poll-reset { background: none; border: 0; font: inherit; color: var(--link); text-decoration: underline; cursor: pointer; padding: 0; margin-left: 0.6em; }
+    @media (prefers-reduced-motion: reduce) { .poll-bar i { transition: none; } }
+
+    /* Data table on a slide (e.g. the messy dataset) */
+    .s-table { border-collapse: collapse; font-size: 0.56em; margin: 0.2em 0 0.8em; width: 100%; }
+    .s-table th { background: var(--ink); color: #fff; font-weight: 700; text-align: left; padding: 0.45em 0.6em; border: 2px solid var(--ink); }
+    .s-table td { padding: 0.45em 0.6em; border: 2px solid var(--ink); background: #fff; line-height: 1.3; }
+    .s-table.mono td { font-family: var(--mono); font-weight: 500; }
+    .s-table:not(.mono) { font-size: 0.62em; }
+    .s-table:not(.mono) td:first-child { font-weight: 700; color: var(--ink); width: 30%; }
+    /* Your turn: what the room does, with whom, for how long, and what to report */
+    .task { border: 3px solid var(--ink); box-shadow: 0.18em 0.18em 0 var(--accent); background: #fff; margin-top: 0.6em; }
+    .task-top { display: flex; align-items: center; gap: 0.6em; background: var(--ink); color: #fff; padding: 0.35em 0.6em; }
+    .task-label { font-family: var(--pixel); font-size: 0.36em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-on-dark); }
+    .task-who { font-family: var(--pixel); font-size: 0.36em; letter-spacing: 0.06em; text-transform: uppercase; }
+    .timer { margin-left: auto; font-family: var(--pixel); font-size: 0.5em; background: var(--accent); color: var(--on-accent); border: 0; padding: 0.4em 0.7em; cursor: pointer; }
+    .timer.done { animation: blink 0.6s steps(2) 6; }
+    .timer-act { opacity: 0.85; margin-right: 0.4em; }
+    .timer-hint { font-family: var(--mono); font-size: 0.4em; color: rgba(255,255,255,.75); white-space: nowrap; }
+    @media (prefers-reduced-motion: reduce) { .timer.done { animation: none; } }
+    .task-steps { margin: 0; padding: 0.5em 0.8em 0.3em 2.2em; font-size: 0.72em; line-height: 1.3; display: grid; gap: 0.25em; }
+    .task-steps li::marker { font-weight: 900; color: var(--ink); }
+    .task-then { margin: 0; padding: 0.35em 0.8em 0.55em; font-size: 0.62em; font-weight: 700; color: var(--ink); border-top: 2px dashed var(--light); }
+    .task-then b { font-family: var(--pixel); font-size: 0.55em; font-weight: 400; color: var(--muted); margin-right: 0.6em; text-transform: uppercase; }
+    /* Cards: 2–4 side by side, optionally numbered (Richard's card layouts) */
+    .s-intro { margin: -0.1em 0 0.7em; font-size: 0.8em; font-weight: 700; line-height: 1.3; color: var(--ink); max-width: 46em; }
+    .s-cards { display: grid; gap: 0.5em; grid-template-columns: repeat(var(--cols, 3), 1fr); margin: 0.2em 0 0.4em; }
+    .s-cards.n1 { --cols: 1; } .s-cards.n2 { --cols: 2; } .s-cards.n3 { --cols: 3; } .s-cards.n4 { --cols: 4; }
+    .s-cards.n5, .s-cards.n6 { --cols: 3; }
+    .s-card { border: 3px solid var(--ink); box-shadow: 0.15em 0.15em 0 var(--light); background: #fff; padding: 0.55em 0.65em 0.6em; }
+    .s-card-num { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; background: var(--accent); color: var(--on-accent); font-family: var(--pixel); font-size: 0.42em; margin-bottom: 0.6em; }
+    .s-card-title { margin: 0 0 0.3em; font-weight: 900; font-size: 0.8em; line-height: 1.15; color: var(--ink); }
+    .s-card-icon { display: block; width: 1.5em; height: 1.5em; margin-bottom: 0.35em; }
+    .s-card-table { font-size: 0.42em !important; margin: 0.3em 0 0; }
+    .s-card-table th, .s-card-table td { padding: 0.3em 0.4em; }
+    .s-fig-icon { display: grid; place-items: center; }
+    .s-fig-icon .pixel-icon { width: min(100%, 7em); height: auto; aspect-ratio: 1; }
+    .s-card-text { margin: 0; font-size: 0.62em; line-height: 1.4; }
+    .s-card-items { margin: 0; padding-left: 1em; list-style: square; font-size: 0.6em; line-height: 1.35; display: grid; gap: 0.3em; }
+    .s-wrap.has-table .task { margin-top: 0.4em; }
+    .reveal mark { background: #fff36b; color: inherit; padding: 0 0.1em; }
+    .s-wrap.has-table .s-head { font-size: 1.5em; margin-bottom: 0.3em; max-width: none; }
+    .s-wrap.has-table .task-steps { font-size: 0.6em; }
+    .s-lines.answers li { font-size: 0.62em; }
+
+    .repo-slot { background: var(--soft); color: var(--soft-ink); border: 2px solid var(--accent); padding: 0 0.35em; border-radius: 8px; font-weight: 700; }
+
+    /* Title slide */
+    .t-wrap { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 1.6em; }
+    .t-logo { height: 2em; max-width: 8em; object-fit: contain; object-position: left; margin-bottom: 1.2em; display: block; }
+    .t-head { color: #fff; font-weight: 900; font-size: 2.3em; line-height: 1.04; letter-spacing: -0.025em; margin: 0 0 0.4em; max-width: 12em; text-transform: none; }
+    .t-sub { color: rgba(255,255,255,.82); font-size: 0.8em; max-width: 24em; line-height: 1.45; margin: 0; }
+    .t-benefit { margin: 1.1em 0 0; max-width: 24em; color: #fff; font-size: 0.68em; line-height: 1.5; font-weight: 700; }
+    .t-benefit span { display: table; margin-bottom: 0.5em; padding: 0.2em 0.8em; border-radius: 999px; background: var(--pop); color: var(--ink); box-shadow: 0.15em 0.15em 0 #011c2d; font-family: var(--mono); font-size: 0.6em; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+    section.title .dots .d1 { background: var(--link); opacity: .6; }
+
+    .credits li { font-size: 0.6em; }
+    .s-licence { font-size: 0.5em; line-height: 1.45; margin: 1em 0 0; max-width: 40em; color: var(--text); }
+    .s-partners { display: flex; align-items: center; gap: 0.9em; margin-top: 1em; font-size: 0.42em; color: var(--muted); }
+    .s-partners img { height: 2.6em; width: auto; }
+    .credits a { color: var(--link); }
+
+    .brandmark { position:fixed; left:12px; bottom:8px; z-index:30; font:600 11px/1 var(--mono); color:var(--muted); background:#fff; padding:4px 8px; border-radius:6px; letter-spacing:0.04em; }
+    .reveal .progress { color: var(--accent); height:5px; }
+    .reveal .controls { color: var(--accent); }
+    .reveal .slide-number { background: var(--ink); font-family: var(--pixel); font-size: 10px; padding: 6px 8px; }
+    .reveal .controls { font-size: 14px; }
+    .reveal .slide-number a { display: inline-block; min-width: 24px; min-height: 24px; line-height: 24px; text-align: center; }
+
+    .bar { position:fixed; top:0; left:0; right:0; z-index:40; background:var(--ink); color:#fff; font:12px/1.5 var(--mono); padding:0.35rem 1rem; text-align:center; }
+    /* The bar shows on the title slide, then gets out of the way while presenting.
+       It slides back on a mouse at the top edge, in the overview (A / O),
+       or when you return to the title slide. */
+    .bar { transition: transform .2s ease; }
+    body.is-presenting .bar { transform: translateY(-100%); }
+    body.is-presenting.bar-peek .bar { transform: none; }
+    @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+    .bar a, .bar button { color:var(--accent-on-dark); }
+    .bar button { background:none; border:0; font:inherit; text-decoration:underline; cursor:pointer; padding:0; }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; text-align: left; }
+    .bar-keys { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; }
+    .bar kbd { display: inline-block; min-width: 1.5em; padding: 0 0.35em; margin-right: 0.3em; border: 1px solid rgba(255,255,255,.5); border-bottom-width: 2px; border-radius: 3px; font: inherit; text-align: center; color: #fff; }
+    .leave-note { position:fixed; left:50%; bottom:2rem; transform:translateX(-50%); z-index:50; margin:0; background:var(--ink); color:#fff; font:14px/1.4 var(--mono); padding:0.6rem 1rem; border-radius:4px; }
+    .leave-note[hidden] { display:none; }
+    @media print { .bar, .brandmark, .leave-note { display:none; } }
+  </style>
