@@ -17,6 +17,12 @@ toc: true
 </nav>
 <!--toc-end-->
 
+<div class="callout" markdown="0">
+  <strong>Prefer a form?</strong>
+  <p>The module builder lets you fill in the steps and slides through a form, see the slides as you type, and download the finished module file.</p>
+  <p><a class="btn btn-primary" href="{{ '/builder/' | relative_url }}">Open the module builder</a></p>
+</div>
+
 ## How it works
 
 Each module is one file in the `_modules` folder of the [GitHub repository](https://github.com/elixir-uk/fair-playbooks), for example `_modules/03-no-standards.md`. The file has two parts:
@@ -175,6 +181,8 @@ A slide is built from blocks. Use the ones you need and leave the rest out. Each
 ```
 
 ![Slide with the headline "Know what you've got", three short lines, a dark prompt pill and a cartoon on the right](../../assets/images/guide/slide-lines.jpg)
+
+If the picture isn't ready, write `image_todo: "what the picture should show"` in place of `image`. The published slide leaves it out; the module builder and the PowerPoint show a marked space for it, and the content check reminds you it is still to add.
 
 `headline` is the slide title; without one, the step title is used. `intro` (not shown) adds a short grey line under it. `lines` are bullet points: keep to four or fewer, and short. `prompt` is a question or instruction for the room. An `image` sits on the right; put image files in `assets/images/`, and always give `alt` text and a `credit` for anything you didn't make.
 

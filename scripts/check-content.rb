@@ -137,7 +137,6 @@ Dir['_modules/*.md'].each do |f|
   # a warning for the author to consider, never a failure.
   steps = fm['session'] || []
   clock = 0
-  core_end = nil
   steps.each_with_index do |st, i|
     label = "step #{i + 1} (#{st['title']})"
     fail!(f, "step #{i + 1} has no title") if st['title'].to_s.strip.empty?
@@ -223,6 +222,7 @@ end
 Dir['_modules/*.md'].each do |f|
   fm, = read_content(f)
   each_slide(fm['session'] || []) do |sl, where|
+    $warnings << "#{f}: #{where}: a picture is still to add (#{sl['image_todo']})" if sl['image_todo'] && !sl['image']
     img = sl['image'] or next
     path = img['src'].to_s.sub(%r{^/}, '')
     fail!(f, "#{where}: image #{img['src']} does not exist") unless File.exist?(path)

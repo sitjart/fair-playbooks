@@ -1,0 +1,53 @@
+---
+layout: default
+title: Module builder
+description: Write a module through a form, pick a kind for each slide, and watch the slides appear as you type.
+permalink: /builder/
+extra_js:
+  - /assets/js/decks.js
+  - /assets/js/read-module.js
+  - /assets/js/builder.js
+---
+{%- comment -%}
+  Module builder. The form and everything it does are in assets/js/builder.js;
+  the slides beside it are builder-preview.html in a frame. This page only
+  supplies the pieces they need: the choice lists, the FAIR principles (for
+  the downloads) and the #fair-module element that assets/js/decks.js reads.
+{%- endcomment -%}
+<script type="application/json" id="builder-choices">{{ site.data.choices | jsonify }}</script>
+<script type="application/json" id="builder-principles">{{ site.data.fair_principles | jsonify }}</script>
+<script type="application/json" id="fair-module">{}</script>
+
+<p class="eyebrow">First version – try it and tell us what's missing</p>
+<h1>Module builder</h1>
+<p class="brand-sub">Write a module without touching its file. Fill in the steps, pick a kind for each slide, and the real slides appear beside the form as you type. Your work stays in this browser; nothing is sent anywhere.</p>
+
+<div class="builder-start">
+  <label for="builder-from">Start from</label>
+  <select id="builder-from"><option value="">A blank module</option></select>
+  <button type="button" class="btn" id="builder-start">Start</button>
+  <span class="builder-or">or</span>
+  <label class="btn builder-import-label">&uarr; Import module file<input type="file" id="builder-import" accept=".md,.markdown,text/markdown,text/plain" hidden /></label>
+</div>
+<p class="brand-status" id="builder-import-status" role="status" hidden></p>
+
+<div class="builder">
+  <form class="brand-form builder-form" id="builder-form" novalidate></form>
+
+  <div class="builder-out">
+    <iframe id="builder-frame" class="builder-frame" title="The slide you are working on" src="{{ '/builder/preview/' | relative_url }}?embed=1"></iframe>
+    <div class="builder-nav">
+      <button type="button" class="btn btn-small" id="builder-prev">&larr; Previous slide</button>
+      <span class="builder-where" id="builder-where" aria-live="polite"></span>
+      <button type="button" class="btn btn-small" id="builder-next">Next slide &rarr;</button>
+    </div>
+    <div class="builder-row">
+      <a class="btn btn-primary" href="{{ '/builder/preview/' | relative_url }}" target="_blank" rel="noopener">Present these slides</a>
+      <button type="button" class="btn" data-download="pptx">PowerPoint</button>
+      <button type="button" class="btn" data-download="docx">Facilitator guide</button>
+      <button type="button" class="btn" id="builder-download">&darr; Export module file</button>
+    </div>
+    <p class="muted">The module file is what the playbook is built from, and what Import opens again. To publish your module here, send that file to the RDM Club or <a href="https://github.com/elixir-uk/fair-playbooks/tree/main/_modules">add it to the modules folder on GitHub</a>.</p>
+    <div class="builder-notes" id="builder-notes" role="status"></div>
+  </div>
+</div>

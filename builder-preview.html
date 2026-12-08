@@ -1,0 +1,122 @@
+---
+layout: null
+permalink: /builder/preview/
+sitemap: false
+---
+{%- comment -%}
+  The module builder's slides. It has no module of its own: it draws whatever
+  the builder (builder.html) is holding, with the same styles as the real
+  slide page (_includes/present-style.html) and the browser-side renderer
+  (assets/js/slide-render.js).
+
+  Two uses:
+   • inside the builder, in a frame (?embed=1): the builder sends each change
+     with postMessage and says which slide is being edited;
+   • on its own, opened by "Present": it reads the builder's saved work from
+     this browser and presents it like any module.
+{%- endcomment -%}
+{%- assign base = '/' | relative_url -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your module – slides – {{ site.title }}</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@500;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
+  {% include present-style.html %}
+  <style>
+    /* In the builder's frame there is no top bar, no badge and no arrows: just the slide */
+    body.embed .bar, body.embed .brandmark { display: none; }
+    /* A picture still to add: a dashed space that says what it should show */
+    .s-fig-todo { display: grid; place-items: center; min-height: 11em; border: 0.12em dashed var(--ink); background: #f1f4f6; color: var(--muted); text-align: center; padding: 1em; }
+    .s-fig-todo b { display: block; font-family: var(--pixel); font-size: 0.4em; font-weight: 400; text-transform: uppercase; color: var(--ink); margin-bottom: 1em; }
+    .s-fig-todo span { font-size: 0.6em; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="{{ '/builder/' | relative_url }}" class="bar-back">&larr; Back to the builder</a>
+    <span class="bar-keys" aria-label="Keyboard shortcuts">
+      <span><kbd>&rarr;</kbd> next</span>
+      <span><kbd>S</kbd> script</span>
+      <span><kbd>F</kbd> full screen</span>
+      <span><kbd>A</kbd> all slides</span>
+    </span>
+  </div>
+  <div class="brandmark"><span id="brand-org">ELIXIR-UK RDM Club</span></div>
+
+  <div class="reveal" role="main">
+    <div class="slides" id="slides"></div>
+  </div>
+
+  <script>window.__BASE__ = "{{ base }}"; if (window.__BASE__.slice(-1) !== '/') window.__BASE__ += '/';</script>
+  <script>window.__SITE_PROFILE__ = {{ site.data.profile | jsonify }};</script>
+  <script src="{{ '/assets/js/profile.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script src="{{ '/assets/js/pixel-icons.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script src="{{ '/assets/js/slide-render.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+  <script>
+    (function () {
+      var KEY = 'fair:builder';                       // where builder.js keeps the work in this browser
+      var embed = /[?&]embed=1/.test(location.search);
+      var slides = document.getElementById('slides'), ready = false, pending = null;
+      if (embed) document.body.classList.add('embed');
+
+      // The institution's colours and name, as on the real slide page
+      (function () {
+        var p = window.FairProfile && window.FairProfile.get();
+        if (!p) return;
+        var b = p.brand || {}, root = document.documentElement;
+        if (b.primary || b.accent) {
+          var c = window.FairProfile.colours(p);
+          root.style.setProperty('--ink', c.dark); root.style.setProperty('--accent', c.accent);
+          root.style.setProperty('--on-accent', c.onAccent); root.style.setProperty('--accent-on-dark', c.accentOnDark);
+          root.style.setProperty('--mid', c.mid); root.style.setProperty('--pop', c.pop); root.style.setProperty('--light', c.light);
+        }
+        if (p.name) document.getElementById('brand-org').textContent = p.name;
+      })();
+
+      function saved() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+
+      // Draw the module; `at` = { step, slide } to show, or nothing to stay put
+      function show(mod, at) {
+        if (!ready) { pending = [mod, at]; return; }
+        var here = Reveal.getIndices().h;
+        slides.innerHTML = window.FairSlides.render(mod, window.__BASE__).html;
+        if (window.PixelIcons) window.PixelIcons.hydrate(slides);
+        Reveal.sync();
+        var target = here;
+        if (at && at.step < 0) target = 0;   // the title slide
+        else if (at) {
+          var list = Reveal.getSlides();
+          for (var i = 0; i < list.length; i++) if (list[i].getAttribute('data-step') === String(at.step) && list[i].getAttribute('data-k') === String(at.slide)) { target = i; break; }
+        }
+        Reveal.slide(Math.min(target, Reveal.getTotalSlides() - 1));
+      }
+
+      slides.innerHTML = window.FairSlides.render((saved() || {}).module, window.__BASE__).html;
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // scrollActivationWidth: null keeps reveal from switching to its scrolling view in a narrow frame or on a phone
+      window.Reveal.initialize({ hash: !embed, center: false, width: 1280, height: 720, margin: 0, scrollActivationWidth: null, slideNumber: embed ? false : 'c/t', controls: !embed, progress: !embed, keyboard: !embed, transition: embed || calm ? 'none' : 'fade', plugins: [ window.RevealNotes ] })
+        .then(function () {
+          ready = true;
+          if (window.PixelIcons) window.PixelIcons.hydrate(slides);
+          if (pending) show(pending[0], pending[1]);
+          if (embed && window.parent !== window) window.parent.postMessage({ type: 'fair-builder-ready' }, location.origin);
+        });
+
+      // From the builder's page, in the same site only
+      window.addEventListener('message', function (e) {
+        if (e.origin !== location.origin || !e.data || e.data.type !== 'fair-builder') return;
+        show(e.data.module, e.data.at);
+      });
+      // Opened on its own in another tab: follow along as the builder saves
+      window.addEventListener('storage', function (e) { if (e.key === KEY) { var s = saved(); if (s) show(s.module); } });
+    })();
+  </script>
+</body>
+</html>

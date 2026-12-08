@@ -1,0 +1,19 @@
+---
+layout: null
+permalink: /builder/modules.json
+sitemap: false
+---
+{%- comment -%}
+  The modules the builder can start from (assets/js/builder.js): every module
+  that has a session, with the fields the builder edits.
+{%- endcomment -%}
+[
+{%- assign mods = site.modules | sort: 'number' %}
+{%- for m in mods %}{% unless m.session and m.session.size > 0 %}{% continue %}{% endunless %}
+  { "title": {{ m.title | jsonify }}, "number": {{ m.number | default: 9 | jsonify }}, "summary": {{ m.summary | jsonify }}, "duration": {{ m.duration | default: 60 | jsonify }},
+    "playbook": {{ m.playbook | jsonify }}, "audience": {{ m.audience | jsonify }}, "scenario": {{ m.scenario | jsonify }}, "dataType": {{ m.dataType | jsonify }}, "intent": {{ m.intent | jsonify }},
+    "slide_title": {{ m.slide_title | jsonify }}, "slide_subtitle": {{ m.slide_subtitle | jsonify }}, "benefit": {{ m.benefit | jsonify }},
+    "sources": {{ m.sources | jsonify }}, "session": {{ m.session | jsonify }} },
+{%- endfor %}
+  null
+]

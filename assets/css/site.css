@@ -297,8 +297,10 @@ footer a:hover { text-decoration-thickness: 3px; }
 .btn:hover { color: var(--ink); transform: var(--lift); }
 .btn:active { transform: var(--press); box-shadow: none; }
 .btn-primary, .btn-primary:hover { background: var(--accent); color: var(--on-accent); }
-.btn[aria-current], .btn[aria-current]:hover, .btn:has(input:checked) { background: var(--ink); color: #fff; box-shadow: var(--shadow-accent); }
+.btn[aria-current], .btn[aria-current]:hover, .btn[aria-pressed="true"], .btn[aria-pressed="true"]:hover, .btn:has(input:checked) { background: var(--ink); color: #fff; box-shadow: var(--shadow-accent); }
 .btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+.btn-small { padding: 0.3rem 0.65rem; font-size: var(--fs-small); box-shadow: 2px 2px 0 var(--ink); }   /* the same button, for tight rows of controls */
+.btn-small[aria-pressed="true"] { box-shadow: 2px 2px 0 var(--accent); }
 .btn[aria-busy="true"] { opacity: 0.7; cursor: progress; }
 .next { margin-top: 1rem; }
 .restart { margin-top: 1.5rem; }
@@ -322,7 +324,7 @@ a.card:hover, .choice:hover, .secondary-card:hover { color: var(--ink); transfor
 /* Dark box: the thing to do next (your recommended session, a journey's path, the option picked) */
 .primary-card, .world, .choice[data-selected="true"], .choice[data-selected="true"]:hover { background-color: var(--ink); color: #fff; box-shadow: var(--shadow-accent); }
 /* Dashed box: something to print or show on a slide, not part of the page */
-.print-sheet, .fac-slide { border: 2px dashed var(--line-strong); box-shadow: none; }
+.print-sheet, .fac-slide, .builder-slide { border: 2px dashed var(--line-strong); box-shadow: none; }
 /* Boxes that hold running text keep to the text width; grids and tables use the whole page */
 .callout, blockquote, .fac-card, .prose details, .brand-status, .info-block { max-width: calc(var(--measure) + 3rem); }
 blockquote > :last-child, .callout > :last-child { margin-bottom: 0; }
@@ -583,6 +585,52 @@ a.act-tile p { font-size: var(--fs-ui); flex: 1; margin: 0.5rem 0 0.6rem; }
 .search-snippet { font-size: var(--fs-small); }
 mark { background: var(--soft); color: inherit; font-weight: 700; }
 
+/* ─── Module builder (/builder/) ───────────────────────────────────────── */
+/* The form on the left, the slide being worked on beside it. The form uses
+   the same fieldset boxes as the set-up page; each slide in a step is a
+   dashed box, as "what is on the slide" is on a module page. */
+.builder-start { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin: 1.5rem 0 2rem; font-weight: 700; }
+.builder-or { font-weight: 400; color: var(--muted); }
+.builder-import-label { cursor: pointer; }
+.builder-start select { padding: 0.6rem 0.8rem; border: var(--outline); background: var(--surface); color: var(--ink); font-family: var(--font-body); font-size: var(--fs-ui); max-width: 100%; }
+.builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.builder-out { position: sticky; top: 1rem; }
+.builder-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: var(--outline); box-shadow: var(--shadow); background: #fff; }
+.builder-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 1rem 0; }
+.builder-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.builder-bar .builder-row, .builder-bar .eyebrow { margin: 0; }
+.builder-slide { margin: 1.2rem 0 0; padding: 1rem 1.2rem; background: var(--surface); }
+/* One card of a cards slide: a tinted strip inside the slide's box */
+.builder-card { margin: 0.9rem 0 0; padding: 0.6rem 0.9rem 0.2rem; background: var(--tint); }
+/* Choosing one of the playbook's icons: a row of small icon buttons. The one
+   picked is orange, not navy, so the icon's own navy lines still show. */
+.builder-icons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.9rem 0; font-size: var(--fs-ui); }
+.builder-icons .btn { padding: 0.25rem 0.35rem; }
+.builder-icons .pixel-icon { width: 1.5rem; height: 1.5rem; }
+.builder-icons .btn[aria-pressed="true"], .builder-icons .btn[aria-pressed="true"]:hover { background: var(--accent); color: var(--on-accent); box-shadow: 2px 2px 0 var(--ink); }
+/* The slide the preview is showing: solid outline, orange shadow */
+.builder-slide.is-current { border: var(--outline); box-shadow: var(--shadow-accent); }
+.brand-form fieldset.is-current { box-shadow: var(--shadow-accent); }
+/* Under the preview: step back and forward through the slides */
+.builder-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 0.9rem 0 0; }
+.builder-where { font-size: var(--fs-small); color: var(--muted); text-align: center; }
+.builder-ticks { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; margin: 0.9rem 0; font-size: var(--fs-ui); }
+.builder-ticks-name { flex: 1 1 100%; font-weight: 700; }
+.brand-form .builder-ticks label, .brand-form .builder-check { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0.15rem 0; font-weight: 400; }
+.brand-form .builder-ticks input, .brand-form .builder-check input { display: inline; width: auto; margin: 0; padding: 0; }
+.builder-table { overflow-x: auto; margin-top: 0.9rem; }
+.builder-table table { margin: 0; }
+.builder-table th, .builder-table td { padding: 0.15rem; border: 0; background: none; }
+.brand-form .builder-table input { margin: 0; min-width: 6rem; padding: 0.4rem 0.5rem; }
+.builder-table th input { font-weight: 700; }
+.builder-table-x { width: 1%; }
+.builder-notes { margin-top: 1.5rem; }
+.builder-notes ul { margin: 0; padding-left: 1.2rem; font-size: var(--fs-ui); }
+@media (max-width: 1000px) {
+  .builder { grid-template-columns: 1fr; }
+  .builder-out { position: static; order: -1; }
+}
+
 /* ─── 404: no signal ──────────────────────────────────────────────────── */
 .nosignal { position: relative; overflow: hidden; margin: 1rem 0 2rem; min-height: 26rem; display: grid; place-items: center; padding: 2rem 1.2rem; }
 .nosignal-static { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
@@ -756,6 +804,7 @@ html.eightbit body::after { content: ''; position: fixed; inset: 0; z-index: 250
 .promo-preview[data-format="a4"] svg { max-width: 30rem; }
 @media (max-width: 900px) { .promo { grid-template-columns: 1fr; } .promo-out { position: static; } }
 @media print {
+  body:has(.builder) .builder-form, body:has(.builder) .builder-start { display: none !important; }
   body:has(.promo) header, body:has(.promo) footer, body:has(.promo) .source-banner, body:has(.promo) main > :not(.promo), body:has(.promo) .promo-form, body:has(.promo) .promo-formats, body:has(.promo) .promo-out > :not(.promo-preview) { display: none !important; }
   @page { size: A4 portrait; margin: 0; }
   body:has(.promo) main, body:has(.promo) .promo { display: block; padding: 0; margin: 0; max-width: none; }

@@ -157,7 +157,8 @@
       answers: sl.answers || null,
       poll: !!sl.poll,
       icon: sl.icon || null,
-      image: sl.image || (first ? st.image : null) || null
+      image: sl.image || (first ? st.image : null) || null,
+      imageTodo: sl.image_todo || null   // a picture still to add: the slide gets a marked space for it
     };
   }
   // Every slide a step shows: `slides:` (several) or `slide:` (one)
@@ -246,7 +247,8 @@
         var st = f.st, sl = f.sl, img = res.images[i];
         var s = pptx.addSlide();
         s.background = { color: 'FFFFFF' };
-        var textW = img ? 5.0 : 9.4;
+        var todo = !img && sl.imageTodo ? asText(sl.imageTodo, p) : '';
+        var textW = img || todo ? 5.0 : 9.4;
         if (sl.label) {
           s.addText(sl.label, { x: 0.7, y: 0.35, w: 6, h: 0.4, fontFace: FONT, fontSize: 12, bold: true, charSpacing: 2,
             color: 'FFFFFF', fill: { color: b.primary }, margin: 6 });
@@ -303,6 +305,11 @@
         if (sl.prompt && !sl.table && !sl.cards) {
           s.addText(linkRuns(sl.prompt, p, { color: 'FFFFFF' }), { shape: pptx.ShapeType.roundRect, rectRadius: 0.35, x: 0.7, y: 5.95, w: textW, h: 0.7,
             fill: { color: b.primary }, line: { type: 'none' }, color: 'FFFFFF', fontFace: FONT, fontSize: 18, bold: true, valign: 'middle', margin: 12 });
+        }
+        if (todo) {
+          // A dashed box where the picture goes, saying what it should show; replace it in PowerPoint
+          s.addText([{ text: 'Picture to add', options: { bold: true, breakLine: true } }, { text: todo, options: {} }], { shape: pptx.ShapeType.rect, x: 6.2, y: 1.1, w: 6.4, h: 5.0,
+            fill: { color: 'F1F4F6' }, line: { color: b.primary, width: 1.5, dashType: 'dash' }, fontFace: FONT, fontSize: 16, color: DEFAULT.muted, align: 'center', valign: 'middle', margin: 18 });
         }
         if (img) {
           var credit = sl.image && !sl.icon ? sl.image.credit : null;
@@ -572,6 +579,7 @@
             if (sl.prompt) children.push(labelled('Prompt for the room:', runs(parse(sl.prompt, p))));
             if (sl.answers) children.push(labelled((sl.answers.headline || 'Answers') + ':', (sl.answers.lines || []).join(' – ')));
             if (sl.image && sl.image.credit) children.push(labelled('Image:', runs(parse(sl.image.credit, p))));
+            if (sl.imageTodo && !sl.image) children.push(labelled('Picture to add:', asText(sl.imageTodo, p)));
           });
           if (st.principles && st.principles.length) children.push(labelled('FAIR principles:', st.principles.join(', ')));
         });

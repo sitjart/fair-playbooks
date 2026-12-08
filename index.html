@@ -72,7 +72,7 @@ description: A facilitator's kit for RDM professionals running FAIR sessions –
   <div class="card-grid">
     {% for mod in sessions limit: 3 %}{% include module-card.html mod=mod %}{% endfor %}
   </div>
-  <p class="band-more"><a href="{{ '/modules/' | relative_url }}" class="btn">All {{ sessions.size }} modules</a></p>
+  <p class="band-more builder-row"><a href="{{ '/modules/' | relative_url }}" class="btn">All {{ sessions.size }} modules</a> <a href="{{ '/builder/' | relative_url }}" class="btn">Write your own module</a></p>
 </section>
 
 <!-- GAMES -->
