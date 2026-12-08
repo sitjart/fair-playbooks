@@ -1,0 +1,22 @@
+---
+layout: default
+title: Search
+description: Search the modules, games, journeys, talking points and pages of the playbook.
+permalink: /search/
+sitemap: false
+extra_js:
+  - /assets/js/search.js
+---
+{%- comment -%}
+  Search runs in the browser: assets/js/search.js reads search.json (built by
+  Jekyll from every module, game, journey and page) and filters it as you type.
+  Nothing is sent anywhere.
+{%- endcomment -%}
+<h1>Search</h1>
+<form class="search-form" role="search" action="{{ '/search/' | relative_url }}" method="get">
+  <input type="search" name="q" id="search-q" placeholder="e.g. metadata, repository, PhD students" aria-label="Search the playbook" autocomplete="off" />
+  <button type="submit" class="btn btn-primary">Search</button>
+</form>
+<p class="muted" id="search-status" role="status">Type a word or two to search modules, games, journeys and talking points.</p>
+<div id="search-results"></div>
+<noscript><p>Search needs JavaScript. Without it, browse the <a href="{{ '/modules/' | relative_url }}">modules</a>, <a href="{{ '/activities/' | relative_url }}">games</a> and <a href="{{ '/journeys/' | relative_url }}">journeys</a>.</p></noscript>

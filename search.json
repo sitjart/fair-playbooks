@@ -1,0 +1,34 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+{%- comment -%}
+  The search index: one entry per module, game, journey and page, read by
+  assets/js/search.js. "text" is everything on the page that is worth
+  finding, with the HTML taken out.
+{%- endcomment -%}
+[
+{%- for m in site.modules %}
+  {%- capture steps %}{% for st in m.session %} {{ st.title }} {{ st.slide.headline }} {% for sl in st.slides %}{{ sl.headline }} {% endfor %}{{ st.script }}{% endfor %}{% endcapture %}
+  {%- capture srcs %}{% for s in m.sources %} {{ s.name }}{% endfor %}{% endcapture %}
+  { "kind": {% if m.status == 'talking-points' %}"Talking points"{% else %}"Module"{% endif %}, "title": {{ m.title | jsonify }}, "url": {{ m.url | relative_url | jsonify }}, "summary": {{ m.summary | jsonify }},
+    "text": {{ m.content | append: steps | append: srcs | strip_html | normalize_whitespace | jsonify }} },
+{%- endfor %}
+{%- for a in site.activities %}
+  { "kind": "Game", "title": {{ a.title | jsonify }}, "url": {{ a.url | relative_url | jsonify }}, "summary": {{ a.summary | jsonify }},
+    "text": {{ a.content | append: ' ' | append: a.barrier | append: ' ' | append: a.audience_label | strip_html | normalize_whitespace | jsonify }} },
+{%- endfor %}
+{%- for j in site.journeys %}
+  { "kind": "Journey", "title": {{ j.title | jsonify }}, "url": {{ j.url | relative_url | jsonify }}, "summary": {{ j.scenario | jsonify }},
+    "text": {{ j.content | append: ' ' | append: j.audience | strip_html | normalize_whitespace | jsonify }} },
+{%- endfor %}
+{%- assign pages = site.html_pages | where_exp: "p", "p.title" | where_exp: "p", "p.layout != 'present'" %}
+{%- for p in pages %}{% if p.url == '/' or p.url == '/404.html' or p.url == '/search/' %}{% continue %}{% endif %}
+  {%- comment %} Only the About pages are prose worth searching; list pages would match everything. {% endcomment %}
+  {%- assign body = '' %}{% if p.layout == 'about' %}{% assign body = p.content | strip_html | normalize_whitespace %}{% endif %}
+  { "kind": "Page", "title": {{ p.heading | default: p.title | jsonify }}, "url": {{ p.url | relative_url | jsonify }}, "summary": {{ p.description | default: p.intro | default: '' | jsonify }},
+    "text": {{ body | jsonify }} },
+{%- endfor %}
+  null
+]
