@@ -46,6 +46,7 @@ Each module is one Markdown file in `_modules/`. Its `session:` list in the fron
 | PowerPoint (`.pptx`, also the way to get a PDF) and facilitator guide (`.docx`) | download buttons on the module page | [`assets/js/decks.js`](assets/js/decks.js), in the browser, with the visitor's institution profile |
 | Promo poster (slide, square, A4) | `/promo/` | [`assets/js/promo.js`](assets/js/promo.js) |
 | Certificates of attendance | `/certificate/` | [`assets/js/certificate.js`](assets/js/certificate.js) |
+| Search | `/search/`, and the box in the header | [`search.json`](search.json) (the index, built by Jekyll) + [`assets/js/search.js`](assets/js/search.js), in the browser |
 
 Edit the `session:` once and they all update. A module without a `session:` has a page but no slides or downloads yet.
 
@@ -55,7 +56,7 @@ Edit the `session:` once and they all update. A module without a `session:` has 
 session:
   - title: "Triage: quick wins vs deeper retrofit"
     minutes: "23–28"          # cumulative range; the page shows the duration (5 min)
-    cut: "Never cut."         # "Never cut." marks a checkpoint
+    cut: "Never cut."         # how to shorten the step; shown in the Word guide
     principles: ["F1", "R1.1"] # facilitator reference only, never on slides
     script: "..."             # what the facilitator says (slide notes + guide)
     tip: "..."                # facilitator tip
@@ -75,7 +76,8 @@ session:
 
 ## Look and feel
 
-- **Styles:** one stylesheet, [`assets/css/site.css`](assets/css/site.css). Read the note at the top first: every colour, size, radius and shadow is a token, and shared components (labels, buttons, pills, cards) are grouped so you add a class to a list rather than writing a new rule.
+- **Styles:** one stylesheet, [`assets/css/site.css`](assets/css/site.css). Read the note at the top first: every colour, size and shadow is a token, and there are four components with one look each – label, tag, button (`class="btn"`) and box – so you add a class to a list rather than writing a new rule. Everything is square, like an old video game; nothing is rounded.
+- **Width:** the header, the content and the footer share one page width (`--page`). The home page is a stack of full-width bands (`class="band"`), one subject per band.
 - **Brand:** ELIXIR-UK navy `#023452` and orange `#F47D20`, Lato, plus the pixel font Press Start 2P for short labels and numbers. An institution profile swaps the dark and accent colours everywhere.
 - **Pixel art (original, CC BY):** characters in [`assets/js/pixel-people.js`](assets/js/pixel-people.js) and icons in [`assets/js/pixel-icons.js`](assets/js/pixel-icons.js), each drawn as editable text grids.
 - **Game touches:** the module level map, journeys as world maps, quest results, the present-mode extras and the cheat code ([`assets/js/cheat.js`](assets/js/cheat.js)).
