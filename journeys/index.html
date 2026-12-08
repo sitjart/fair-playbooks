@@ -8,7 +8,7 @@ permalink: /journeys/
   Pre-built paths through the modules, designed for common scenarios. Each journey picks the
   right modules in the right order, at the right length.
 </p>
-<div class="module-grid">
+<div class="card-grid">
 {% for journey in site.journeys %}
   {%- assign total = 0 -%}
   {%- for step in journey.journey_path -%}

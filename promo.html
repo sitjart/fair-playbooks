@@ -58,7 +58,7 @@ extra_js:
       <label>QR code for sign-up <span class="brand-hint">Optional. Upload a PNG, JPG or SVG of your QR code. It appears next to the BOOK YOUR PLACE button, with "Scan to join" under it.</span>
         <input type="file" name="qr" id="promo-qr" accept="image/png,image/jpeg,image/svg+xml" />
       </label>
-      <button type="button" class="brand-text-btn" id="promo-qr-clear" hidden>Remove QR code</button>
+      <button type="button" class="btn" id="promo-qr-clear" hidden>Remove QR code</button>
     </fieldset>
     <fieldset>
       <legend>Who it's for</legend>
@@ -69,16 +69,16 @@ extra_js:
 
   <div class="promo-out">
     <div class="promo-formats" role="radiogroup" aria-label="Format">
-      <label><input type="radio" name="format" value="slide" checked /> Slide 16:9</label>
-      <label><input type="radio" name="format" value="square" /> Square 1:1</label>
-      <label><input type="radio" name="format" value="a4" /> A4 flyer</label>
+      <label class="btn"><input type="radio" name="format" value="slide" checked /> Slide 16:9</label>
+      <label class="btn"><input type="radio" name="format" value="square" /> Square 1:1</label>
+      <label class="btn"><input type="radio" name="format" value="a4" /> A4 flyer</label>
     </div>
     <div class="promo-preview" id="promo-preview" aria-live="polite"></div>
     <div class="brand-actions">
       <button type="button" class="btn btn-primary" id="promo-png">Download PNG</button>
       <button type="button" class="btn" id="promo-svg" title="Editable in Figma, Illustrator, Inkscape or Canva">Download SVG to edit</button>
       <button type="button" class="btn" id="promo-print"><span class="pixel-icon" data-pixel-icon="printer"></span>Print A4</button>
-      <button type="button" class="brand-text-btn" id="promo-copy">Copy announcement text</button>
+      <button type="button" class="btn" id="promo-copy">Copy announcement text</button>
     </div>
     <p class="muted" id="promo-status"></p>
   </div>

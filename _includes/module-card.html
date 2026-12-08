@@ -1,4 +1,4 @@
-{%- comment -%} One module card on the home page. Pass mod. {%- endcomment -%}
+{%- comment -%} One module card (home page, talking points). Pass mod. {%- endcomment -%}
 {%- assign mod = include.mod -%}
 <a href="{{ mod.url | relative_url }}" class="card module-card">
   <div class="module-card-top">
@@ -7,7 +7,7 @@
     {%- else %}
     <div class="module-number">{% if mod.isSideRoom %}<span class="pixel-icon" data-pixel-icon="sideroom" title="Side room"></span>{% else %}<span class="pixel-icon" data-pixel-icon="slides" title="Module"></span>{% endif %}</div>
     {%- endif %}
-    {% if mod.variant %}<span class="variant-chip">Version {{ mod.variant | split: ' – ' | first }}</span>{% endif %}
+    {% if mod.variant %}<span class="variant-chip">{{ mod.variant | split: ' – ' | first }} version</span>{% endif %}
     {%- assign st = site.data.statuses[mod.status] -%}{% if st and mod.status != 'talking-points' %}<span class="status-chip">{{ st.label }}</span>{% endif %}
   </div>
   <strong class="module-title">{{ mod.title }}</strong>

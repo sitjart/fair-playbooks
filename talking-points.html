@@ -7,6 +7,6 @@ description: "For RDM professionals: the objections you'll hear from students, P
 {%- assign tps = site.modules | where: "status", "talking-points" | sort: 'number' -%}
 <h1>Talking points</h1>
 <p class="muted">For RDM professionals: the objections you'll hear from students, PIs, decision-makers and your own team, and what works in answer.</p>
-<div class="module-grid">
+<div class="card-grid">
   {% for mod in tps %}{% include module-card.html mod=mod %}{% endfor %}
 </div>
