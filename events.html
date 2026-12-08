@@ -4,48 +4,54 @@ title: Events and news
 permalink: /events/
 description: "Where the playbook is being run and shown: upcoming visits and past events."
 ---
+{%- comment -%}
+  Three parts: site visits (from _data/visits.yml, and _data/events.yml once a
+  visit has a date), then news (_data/news.yml). Edit the data, not this page.
+{%- endcomment -%}
 <h1>Events and news</h1>
+<p class="brand-sub">Where the playbook is being run and shown.</p>
 
-{%- assign visits = site.data.visits -%}
+{%- assign visits = site.data.visits %}
 <section id="coming-up">
   <h2>Site visits</h2>
-  <p class="muted">We're taking the playbook to universities across the UK. Each visit is a module run as a course and a game run as a stand, co-hosted with the local team. RDM professionals from nearby universities are invited to audit the sessions, and we cover their travel and costs.</p>
+  <p>We're taking the playbook to universities across the UK. Each visit is a module run as a course and a game run as a stand, co-hosted with the local team. RDM professionals from nearby universities are invited to audit the sessions, and we cover their travel and costs.</p>
 
-  <h3>Next stops<br><span class="muted">{{ visits.confirmed.window }}</span></h3>
-  <div class="yours-grid">
+  <h3>Next stops</h3>
+  <p class="muted">{{ visits.confirmed.window }}</p>
+  <div class="card-grid">
     {%- for v in visits.confirmed.places %}
-    <div class="yours-step">
-      <div class="yours-num">{{ forloop.index }}</div>
-      <strong>{{ v.city }}</strong>
-      <p class="muted">{{ v.host }}{% if v.date %} – {{ v.date }}{% endif %}</p>
+    <div class="card visit-card">
+      <div class="module-number"><span class="pixel-icon" data-pixel-icon="flag"></span></div>
+      <strong class="card-title">{{ v.city }}</strong>
+      <span class="card-meta">{{ v.host }}</span>
+      <span class="module-meta">{{ v.date | default: "Date to come" }}</span>
     </div>
     {%- endfor %}
   </div>
 
-  <h3>Exploring<br><span class="muted">{{ visits.exploring.note | downcase }}</span></h3>
-  <div class="yours-grid">
-    {%- for v in visits.exploring.places %}
-    <div class="yours-step">
-      <div class="yours-num">?</div>
-      <strong>{{ v.city }}</strong>
-    </div>
-    {%- endfor %}
-  </div>
+  <h3>Exploring</h3>
+  <p class="muted">{{ visits.exploring.note }}</p>
+  <p class="tag-row">
+    {%- for v in visits.exploring.places %}<span class="status-chip">{{ v.city }}</span>{% endfor -%}
+  </p>
 </section>
 
 {%- assign evs = site.data.events %}
 {%- if evs and evs.size > 0 %}
 {%- assign evs = evs | sort: "startDate" | reverse %}
 <section id="dated-visits">
-  <h3 class="upcoming-head" hidden>Upcoming</h3>
+  <h3 class="upcoming-head" hidden>Upcoming visits</h3>
   <ul class="event-list" data-when="upcoming"></ul>
   <h3 class="past-head">Past visits</h3>
   <ul class="event-list" data-when="past">
     {%- for e in evs %}
     <li data-start="{{ e.startDate | date: '%Y-%m-%d' }}">
-      <strong>{{ e.name }}</strong><br>
-      <span class="muted">{{ e.startDate | date: "%-d %B %Y" }}{% if e.endDate %} to {{ e.endDate | date: "%-d %B %Y" }}{% endif %}{% if e.startTime %}, {{ e.startTime }}{% endif %}{% if e.endTime %} to {{ e.endTime }}{% endif %}{% if e.location %} – {{ e.location }}{% endif %}</span>
-      {%- if e.description %}{{ e.description | markdownify }}{% endif %}
+      <span class="eyebrow">{{ e.startDate | date: "%-d %B %Y" }}{% if e.endDate %} to {{ e.endDate | date: "%-d %B %Y" }}{% endif %}</span>
+      <div>
+        <strong class="card-title">{{ e.name }}</strong>
+        {%- if e.location or e.startTime %}<p>{{ e.location }}{% if e.startTime %}{% if e.location %}, {% endif %}{{ e.startTime }}{% if e.endTime %} to {{ e.endTime }}{% endif %}{% endif %}</p>{% endif %}
+        {%- if e.description %}{{ e.description | markdownify }}{% endif %}
+      </div>
     </li>
     {%- endfor %}
   </ul>
@@ -68,9 +74,11 @@ description: "Where the playbook is being run and shown: upcoming visits and pas
   <ul class="event-list">
     {%- for n in news %}
     <li>
-      <strong>{{ n.name }}</strong><br>
-      <span class="muted">{{ n.date | date: "%-d %B %Y" }}</span>
-      {%- if n.description %}{{ n.description | markdownify }}{% endif %}
+      <span class="eyebrow">{{ n.date | date: "%-d %B %Y" }}</span>
+      <div>
+        <strong class="card-title">{{ n.name }}</strong>
+        {%- if n.description %}{{ n.description | markdownify }}{% endif %}
+      </div>
     </li>
     {%- endfor %}
   </ul>

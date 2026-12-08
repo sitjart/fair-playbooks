@@ -6,27 +6,43 @@ layout: default
 <nav class="subnav" aria-label="About this playbook">
   {%- for item in about_pages -%}
     {%- assign parts = item | split: "|" -%}
-    <a href="{{ parts[0] | relative_url }}"{% if page.url == parts[0] %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
+    <a class="btn" href="{{ parts[0] | relative_url }}"{% if page.url == parts[0] %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
   {%- endfor -%}
 </nav>
 <h1>{{ page.heading | default: page.title }}</h1>
 {%- if page.intro %}
 <p class="brand-sub">{{ page.intro }}</p>
 {%- endif %}
+{%- comment -%}
+  Every About page has an "On this page" list beside the text. A Markdown
+  page writes its own (toc: true, see write-a-module.md). For the others it
+  is made here from the page's <h2> headings, which also get an id to link to.
+{%- endcomment -%}
+<div class="toc-layout">
 {%- if page.toc %}
 {%- assign parts = content | split: '<!--toc-end-->' %}
-<div class="toc-layout">
 {{ parts[0] }}
 <div class="prose">
 {{ parts[1] }}
 </div>
-</div>
 {%- else %}
+{%- assign chunks = content | split: '<h2>' %}
+{%- capture body %}{{ chunks[0] }}{% for chunk in chunks offset: 1 %}{% assign h = chunk | split: '</h2>' | first %}<h2 id="{{ h | strip_html | slugify }}">{{ chunk }}{% endfor %}{% endcapture %}
+{%- if chunks.size > 1 %}
+<nav class="page-toc" aria-label="On this page">
+  <p class="page-toc-label">On this page</p>
+  <ul>
+    {%- for chunk in chunks offset: 1 %}{% assign h = chunk | split: '</h2>' | first | strip_html %}
+    <li><a href="#{{ h | slugify }}">{{ h }}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>
+{%- endif %}
 <div class="prose">
-{{ content }}
+{{ body }}
 </div>
 {%- endif %}
-{%- if page.toc %}
+</div>
 <script>
   // Highlight the section you're reading in the side menu
   (function () {
@@ -45,4 +61,3 @@ layout: default
     heads.forEach(function (h) { io.observe(h); });
   })();
 </script>
-{%- endif %}
