@@ -355,70 +355,9 @@
     return out.join('');
   }
 
-  // ─── Bridge drawings: shared pieces ────────────────────────────────────
-  // The hero draws the playbook as a bridge: its span is three blocks
-  // carrying the icons of what the kit contains (modules, games, talking
-  // points). The footer draws a plain brick bridge over a sea of data.
-  var KIT = ['slides', 'dice', 'speech'];
-  var BLOCK = 20;                // a block is 20 art pixels: a 16-pixel icon and a frame
+  // One rectangle of the footer drawing, in art pixels
   function px(c, r, w, h, fill, opacity) {
     return '<rect x="' + c + '" y="' + r + '" width="' + w + '" height="' + h + '" fill="' + fill + '"' + (opacity ? ' opacity="' + opacity + '"' : '') + '/>';
-  }
-  function sprite(name, c, r, size) {
-    return '<svg x="' + c + '" y="' + r + '" width="' + size + '" height="' + size + '" viewBox="0 0 16 16">' +
-      svg(name).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</svg>';
-  }
-  // One kit block: white, framed in ink, its icon drawn as line art (ink
-  // only: no colour, no shadow) so a row of them stays calm.
-  function kitBlock(name, c, r) {
-    var INK = 'var(--ink, #023452)', out = [px(c, r, BLOCK, BLOCK, INK), px(c + 1, r + 1, BLOCK - 2, BLOCK - 2, '#fff')];
-    ICONS[name].forEach(function (row, y) {
-      for (var x = 0; x < 16;) {
-        var on = 'kbl'.indexOf(row[x]) > -1, w = 1;
-        while (x + w < 16 && ('kbl'.indexOf(row[x + w]) > -1) === on) w++;
-        if (on) out.push(px(c + 2 + x, r + 2 + y, w, 1, INK));
-        x += w;
-      }
-    });
-    return out.join('');
-  }
-  // The hero's span: the three kit blocks, one of each kind. Each is lifted
-  // by its entry in RISES (in rows), so the middle one stands a little higher
-  // and the three make a low arch. Neighbours share a frame line.
-  var RISES = [0, 7, 0];
-  var SPAN = RISES.length * (BLOCK - 1) + 1;   // its width
-  function kitArch(c, r) {
-    return RISES.map(function (up, i) { return kitBlock(KIT[i % KIT.length], c + i * (BLOCK - 1), r - up); }).join('');
-  }
-  // A brick wall: pale bricks, blue joints, a blue coping stone along the top.
-  // Courses are four rows high and bricks ten wide, shifted on every other course.
-  function wall(o, c0, c1, top, bottom) {
-    var LIGHT = 'var(--light, #9bcbdd)', MIDC = 'var(--p1, #037eab)', r, c, k;
-    o.push(px(c0, top, c1 - c0, bottom - top, LIGHT) + px(c0, top, c1 - c0, 2, MIDC));
-    for (r = top + 5, k = 0; r < bottom; r += 4, k++) {
-      o.push(px(c0, r, c1 - c0, 1, MIDC));
-      for (c = c0 + (k % 2 ? 5 : 0); c < c1; c += 10) if (c > c0) o.push(px(c, r - 3, 1, 3, MIDC));
-    }
-    for (c = c0 + (k % 2 ? 5 : 0); c < c1; c += 10) if (c > c0 && r - 3 < bottom) o.push(px(c, r - 3, 1, bottom - (r - 3), MIDC));
-  }
-  // ─── Hero bridge ───────────────────────────────────────────────────────
-  // The home page's picture of what the playbook is, kept to four things:
-  // two brick sides, the three kit blocks between them, an RDM professional
-  // on the middle block, and a flag on the far side. The sides, the arch and
-  // the figure are named in the page itself (index.html), so the words are
-  // real text; the walls go well below the arch, leaving room under it for
-  // its name.
-  // 174 × 72 art pixels; the page scales it to fit.
-  function heroBridge() {
-    var SIDE = 58, COLS = 2 * SIDE + SPAN, ROWS = 72, G = 30, o = [];
-    var top = Math.max.apply(null, RISES);
-    o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + COLS + ' ' + ROWS + '" shape-rendering="crispEdges" aria-hidden="true" focusable="false">');
-    wall(o, 0, SIDE, G, ROWS); wall(o, SIDE + SPAN, COLS, G, ROWS);     // the two sides, in brick
-    o.push(kitArch(SIDE, G));                                           // the playbook: modules, games, talking points
-    o.push(sprite('runner', COLS / 2 - 8, G - top - 14, 16));           // an RDM professional, at the top of the arch
-    o.push(sprite('flag', SIDE + SPAN + 20, G - 23, 24));               // FAIR practice, on the far side
-    o.push('</svg>');
-    return o.join('');
   }
 
   // ─── Footer bridge ─────────────────────────────────────────────────────
@@ -483,15 +422,12 @@
     (scope || root.document).querySelectorAll('[data-pixel-icon]').forEach(function (el) {
       if (!el.firstChild) el.innerHTML = svg(el.getAttribute('data-pixel-icon'));
     });
-    (scope || root.document).querySelectorAll('[data-pixel-hero-bridge]').forEach(function (el) {
-      if (!el.firstChild) el.innerHTML = heroBridge();
-    });
     (scope || root.document).querySelectorAll('[data-pixel-bridge]').forEach(function (el) {
       if (!el.firstChild) el.innerHTML = bridge();
     });
   }
 
-  var api = { svg: svg, bridge: bridge, heroBridge: heroBridge, names: Object.keys(ICONS), icons: ICONS, hydrate: hydrate };
+  var api = { svg: svg, bridge: bridge, names: Object.keys(ICONS), icons: ICONS, hydrate: hydrate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.PixelIcons = api;
