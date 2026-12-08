@@ -7,7 +7,7 @@ name: Deploy Jekyll site to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [redesign]
   workflow_dispatch:
 
 permissions:
