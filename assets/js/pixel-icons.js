@@ -292,16 +292,16 @@
       '................'
     ],
     // The little researcher who runs across the header (cheat code).
-    runner: [
+    runner: [   // a person, drawn without gendered cues: chin-length hair, a staff lanyard
       '................',
-      '......kkkk......',
       '.....kkkkkk.....',
-      '.....kssssk.....',
-      '.....kskssk.....',
-      '......kssk......',
-      '.....kbbbbk.....',
-      '...kkbbbbbbkk...',
-      '..kk.kbbbbk.kk..',
+      '....kkkkkkkk....',
+      '....kssssssk....',
+      '....kskssksk....',
+      '....kk' + 'ssss' + 'kk....',
+      '.....kbaabk.....',
+      '...kkbbaabbkk...',
+      '..kk.kbwwbk.kk..',
       '.....kbbbbk.....',
       '.....kkkkkk.....',
       '....kbk..kbk....',
@@ -355,97 +355,143 @@
     return out.join('');
   }
 
-  // ─── Header scene ──────────────────────────────────────────────────────
-  // A strip of game level along the bottom of the site header, telling the
-  // playbook's story like the poster: resources (floppies) on the left
-  // platform, a gap bridged by dashed "missing middle" blocks, and the FAIR
-  // flag on the far platform. 240 × 24 art pixels drawn at 3 screen px each
-  // (720 × 72), anchored right; CSS continues the ground to the left edge and
-  // the header crops the left side on narrow screens, so the flag stays.
-  function scene() {
-    var W = 240, H = 24, o = [];
-    var icon = function (name, x, y, size, fill) {
-      return '<svg x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '" viewBox="0 0 16 16">' +
-        svg(name, fill).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</svg>';
-    };
-    o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="720" height="72" shape-rendering="crispEdges" aria-hidden="true" focusable="false">');
-    // stars (fixed positions so every page matches)
-    [[14, 3], [37, 7], [58, 2], [83, 9], [104, 4], [131, 1], [152, 8], [176, 3], [199, 6], [221, 2], [9, 11], [121, 10]].forEach(function (p, i) {
-      o.push('<rect x="' + p[0] + '" y="' + p[1] + '" width="1" height="1" fill="var(--light, #9bcbdd)" opacity="' + (i % 3 ? 0.5 : 0.9) + '"/>');
-    });
-    // platforms: light top edge, brick body
-    function ground(x0, x1) {
-      o.push('<rect x="' + x0 + '" y="18" width="' + (x1 - x0) + '" height="6" fill="var(--p1, #037eab)"/>');
-      o.push('<rect x="' + x0 + '" y="18" width="' + (x1 - x0) + '" height="1" fill="var(--light, #9bcbdd)"/>');
-      for (var x = x0 + 3; x < x1; x += 8) o.push('<rect x="' + x + '" y="20" width="1" height="2" fill="var(--ink, #023452)" opacity="0.6"/>');
-      o.push('<rect x="' + x0 + '" y="22" width="' + (x1 - x0) + '" height="1" fill="var(--ink, #023452)" opacity="0.6"/>');
-    }
-    ground(0, 96); ground(168, W);
-    // resources on the left platform
-    [20, 34, 48, 62].forEach(function (x, i) { o.push(icon('floppy', x, i % 2 ? 9 : 10, 8)); });
-    // the missing middle: dashed blocks across the gap
-    [104, 116, 128, 140, 152].forEach(function (x, i) { o.push(icon('ghost', x, i % 2 ? 11 : 12, 8, 'var(--light, #9bcbdd)')); });
-    // …and one resource falling through the crack
-    o.push(icon('floppy', 124, 19, 8));
-    // the goal
-    o.push(icon('flag', 214, 2, 16));
-    o.push('</svg>');
-    return o.join('');
+  // ─── Bridge drawings: shared pieces ────────────────────────────────────
+  // The hero draws the playbook as a bridge: its span is three blocks
+  // carrying the icons of what the kit contains (modules, games, talking
+  // points). The footer draws a plain brick bridge over a sea of data.
+  var KIT = ['slides', 'dice', 'speech'];
+  var BLOCK = 20;                // a block is 20 art pixels: a 16-pixel icon and a frame
+  function px(c, r, w, h, fill, opacity) {
+    return '<rect x="' + c + '" y="' + r + '" width="' + w + '" height="' + h + '" fill="' + fill + '"' + (opacity ? ' opacity="' + opacity + '"' : '') + '/>';
   }
-
-  // ─── Footer pile: a heap of data blocks rising from the ground ─────────
-  // 320 columns of 6 px blocks (1920 px wide, centred, cropped by the page).
-  // Each column is a <g class="pile-col"> so CSS can make it rise into view.
-  // Deterministic, so every page shows the same pile.
-  function pile() {
-    var COLS = 320, B = 6, H = 72, seed = 11, o = [];
-    var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-    var fills = ['var(--ink, #023452)', 'var(--p1, #037eab)', 'var(--light, #9bcbdd)', 'var(--light, #9bcbdd)', 'var(--tint, #e6f2f7)', 'var(--p1, #037eab)'];
-    o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (COLS * B) + ' ' + H + '" width="' + (COLS * B) + '" height="' + H + '" shape-rendering="crispEdges" aria-hidden="true" focusable="false">');
-    var heights = [];
-    for (var c = 0; c < COLS; c++) {
-      var h = 4.2 + 3 * Math.sin(c / 19) + 2.2 * Math.sin(c / 7.1 + 1.3) + 2 * Math.sin(c / 41 + 2) + rnd() * 1.8;
-      heights.push(Math.max(1, Math.min(10, Math.round(h))));
-    }
-    heights.forEach(function (h, c) {
-      if (!h) return;
-      o.push('<g class="pile-col" style="--d:' + (c % 40) + '">');
-      for (var r = 0; r < h; r++) {
-        var f = r === h - 1 && rnd() < 0.12 ? 'var(--accent, #f47d20)' : fills[Math.floor(rnd() * fills.length)];
-        o.push('<rect x="' + (c * B) + '" y="' + (H - (r + 1) * B) + '" width="' + B + '" height="' + B + '" fill="' + f + '"/>');
+  function sprite(name, c, r, size) {
+    return '<svg x="' + c + '" y="' + r + '" width="' + size + '" height="' + size + '" viewBox="0 0 16 16">' +
+      svg(name).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</svg>';
+  }
+  // One kit block: white, framed in ink, its icon drawn as line art (ink
+  // only: no colour, no shadow) so a row of them stays calm.
+  function kitBlock(name, c, r) {
+    var INK = 'var(--ink, #023452)', out = [px(c, r, BLOCK, BLOCK, INK), px(c + 1, r + 1, BLOCK - 2, BLOCK - 2, '#fff')];
+    ICONS[name].forEach(function (row, y) {
+      for (var x = 0; x < 16;) {
+        var on = 'kbl'.indexOf(row[x]) > -1, w = 1;
+        while (x + w < 16 && ('kbl'.indexOf(row[x + w]) > -1) === on) w++;
+        if (on) out.push(px(c + 2 + x, r + 2 + y, w, 1, INK));
+        x += w;
       }
-      o.push('</g>');
     });
-    // a few recognisable pieces in the heap: floppies (resources) and a missing block
-    [[700, 'floppy'], [1210, 'floppy'], [1500, 'ghost']].forEach(function (it) {
-      var col = Math.floor(it[0] / B), top = H - heights[col] * B - 24;
-      o.push('<g class="pile-col" style="--d:' + (col % 40) + '"><svg x="' + it[0] + '" y="' + top + '" width="24" height="24" viewBox="0 0 16 16">' +
-        svg(it[1]).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</svg></g>');
-    });
+    return out.join('');
+  }
+  // The hero's span: the three kit blocks, one of each kind. Each is lifted
+  // by its entry in RISES (in rows), so the middle one stands a little higher
+  // and the three make a low arch. Neighbours share a frame line.
+  var RISES = [0, 7, 0];
+  var SPAN = RISES.length * (BLOCK - 1) + 1;   // its width
+  function kitArch(c, r) {
+    return RISES.map(function (up, i) { return kitBlock(KIT[i % KIT.length], c + i * (BLOCK - 1), r - up); }).join('');
+  }
+  // A brick wall: pale bricks, blue joints, a blue coping stone along the top.
+  // Courses are four rows high and bricks ten wide, shifted on every other course.
+  function wall(o, c0, c1, top, bottom) {
+    var LIGHT = 'var(--light, #9bcbdd)', MIDC = 'var(--p1, #037eab)', r, c, k;
+    o.push(px(c0, top, c1 - c0, bottom - top, LIGHT) + px(c0, top, c1 - c0, 2, MIDC));
+    for (r = top + 5, k = 0; r < bottom; r += 4, k++) {
+      o.push(px(c0, r, c1 - c0, 1, MIDC));
+      for (c = c0 + (k % 2 ? 5 : 0); c < c1; c += 10) if (c > c0) o.push(px(c, r - 3, 1, 3, MIDC));
+    }
+    for (c = c0 + (k % 2 ? 5 : 0); c < c1; c += 10) if (c > c0 && r - 3 < bottom) o.push(px(c, r - 3, 1, bottom - (r - 3), MIDC));
+  }
+  // ─── Hero bridge ───────────────────────────────────────────────────────
+  // The home page's picture of what the playbook is, kept to four things:
+  // two brick sides, the three kit blocks between them, an RDM professional
+  // on the middle block, and a flag on the far side. The sides, the arch and
+  // the figure are named in the page itself (index.html), so the words are
+  // real text; the walls go well below the arch, leaving room under it for
+  // its name.
+  // 174 × 72 art pixels; the page scales it to fit.
+  function heroBridge() {
+    var SIDE = 58, COLS = 2 * SIDE + SPAN, ROWS = 72, G = 30, o = [];
+    var top = Math.max.apply(null, RISES);
+    o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + COLS + ' ' + ROWS + '" shape-rendering="crispEdges" aria-hidden="true" focusable="false">');
+    wall(o, 0, SIDE, G, ROWS); wall(o, SIDE + SPAN, COLS, G, ROWS);     // the two sides, in brick
+    o.push(kitArch(SIDE, G));                                           // the playbook: modules, games, talking points
+    o.push(sprite('runner', COLS / 2 - 8, G - top - 14, 16));           // an RDM professional, at the top of the arch
+    o.push(sprite('flag', SIDE + SPAN + 20, G - 23, 24));               // FAIR practice, on the far side
     o.push('</svg>');
     return o.join('');
   }
 
-  // Rise into view once, when the pile scrolls into the window
-  function watchPile(el) {
-    if (!('IntersectionObserver' in root)) { el.classList.add('is-in'); return; }
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect(); } }); }, { threshold: 0.2 });
-    io.observe(el);
+  // ─── Footer bridge ─────────────────────────────────────────────────────
+  // A bridge over a sea of data. The brick bridge runs on arches from one
+  // edge of the window to the other. Under it the footer's navy is a sea: a
+  // line of small waves, and data pixels drifting below, thick near the
+  // surface and thinning with depth. Nothing on the bridge, no boats, no words.
+  // 1200 × 60 art pixels drawn at 2 screen px each (2400 × 120), centred and
+  // cropped by the page, so the sea reaches both edges of all but the very
+  // widest windows (there the footer's plain navy carries on).
+  function bridge() {
+    var COLS = 1200, ROWS = 60, P = 2, o = [];
+    var G = 6;                        // row of the deck
+    var SEA = 38;                     // row of the sea's surface
+    var FULL = 36, CROWN = 3;         // rows of stone under the deck: at a pier, and at the top of an arch
+    var ARCH = 54, PIER = 11;         // an arch and a pier, repeating from edge to edge
+    var SHIFT = Math.floor((COLS - ARCH) / 2) % (ARCH + PIER);   // puts an arch dead centre
+    var INK = 'var(--ink, #023452)', LIGHT = 'var(--light, #9bcbdd)', MIDC = 'var(--p1, #037eab)', TINT = 'var(--tint, #e6f2f7)', ACCENT = 'var(--accent, #f47d20)';
+    var seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };   // the same sea on every page
+    var c, r, k;
+    o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + COLS + ' ' + ROWS + '" width="' + (COLS * P) + '" height="' + (ROWS * P) + '" shape-rendering="crispEdges" aria-hidden="true" focusable="false">');
+    // brickwork as a repeating tile: courses three rows high, joints shifted on every other course
+    o.push('<defs><pattern id="footer-brick" width="8" height="6" patternUnits="userSpaceOnUse">' +
+      px(0, 0, 8, 6, LIGHT) + px(0, 2, 8, 1, MIDC) + px(0, 5, 8, 1, MIDC) + px(0, 0, 1, 2, MIDC) + px(4, 3, 1, 2, MIDC) + '</pattern></defs>');
+
+    // the sea: navy, with a rippling surface up to two rows high
+    o.push(px(0, SEA, COLS, ROWS - SEA, INK));
+    for (c = 0; c < COLS; c += 4) {
+      var lift = Math.round(1 + Math.sin(c / 9) + 0.6 * Math.sin(c / 3.7 + 1));
+      o.push(px(c, SEA - lift, 4, lift + 1, INK) + px(c, SEA - lift, 4, 1, c % 16 < 8 ? MIDC : LIGHT));
+    }
+    // data pixels in the water: many just under the surface, fewer further down
+    for (k = 0, r = SEA + 2; r < ROWS - 1; r += 2, k++) {
+      var chance = 0.3 * Math.pow(1 - k / 11, 2);
+      for (c = 0; c < COLS; c += 2) {
+        if (rnd() > chance) continue;
+        var pick = rnd();
+        o.push(px(c, r, 2, 2, pick < 0.04 ? ACCENT : pick < 0.5 ? MIDC : pick < 0.85 ? LIGHT : TINT, pick < 0.04 ? 1 : 0.85));
+      }
+    }
+
+    // the bridge: how many rows of stone hang under the deck at a column
+    function depth(col) {
+      var x = (((col - SHIFT) % (ARCH + PIER)) + ARCH + PIER) % (ARCH + PIER);
+      if (x >= ARCH) return FULL;                                    // a pier
+      var t = (x - ARCH / 2) / (ARCH / 2);
+      return CROWN + Math.round((FULL - CROWN) * (1 - Math.sqrt(1 - t * t)));
+    }
+    o.push(px(0, G - 4, COLS, 1, LIGHT));                                        // railing: a top rail…
+    for (c = 0; c < COLS; c += 4) o.push(px(c, G - 3, 1, 3, LIGHT));             // …and a post every fourth column
+    o.push(px(0, G, COLS, 2, ACCENT));                                           // deck: the orange line
+    for (c = 0; c < COLS; c = k) {                                               // stone: one brick-filled strip per run of equal depth
+      for (k = c + 1; k < COLS && depth(k) === depth(c); k++);
+      o.push(px(c, G + 2, k - c, depth(c), 'url(#footer-brick)'));
+    }
+
+    o.push('</svg>');
+    return o.join('');
   }
 
   function hydrate(scope) {
     (scope || root.document).querySelectorAll('[data-pixel-icon]').forEach(function (el) {
       if (!el.firstChild) el.innerHTML = svg(el.getAttribute('data-pixel-icon'));
     });
-    (scope || root.document).querySelectorAll('[data-pixel-scene]').forEach(function (el) {
-      if (!el.firstChild) el.innerHTML = scene();
+    (scope || root.document).querySelectorAll('[data-pixel-hero-bridge]').forEach(function (el) {
+      if (!el.firstChild) el.innerHTML = heroBridge();
     });
-    (scope || root.document).querySelectorAll('[data-pixel-pile]').forEach(function (el) {
-      if (!el.firstChild) { el.innerHTML = pile(); watchPile(el); }
+    (scope || root.document).querySelectorAll('[data-pixel-bridge]').forEach(function (el) {
+      if (!el.firstChild) el.innerHTML = bridge();
     });
   }
 
-  var api = { svg: svg, scene: scene, pile: pile, names: Object.keys(ICONS), icons: ICONS, hydrate: hydrate };
+  var api = { svg: svg, bridge: bridge, heroBridge: heroBridge, names: Object.keys(ICONS), icons: ICONS, hydrate: hydrate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.PixelIcons = api;

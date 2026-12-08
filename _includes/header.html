@@ -1,19 +1,24 @@
 {%- comment -%}
-  Site header, styled as a game title screen: the logo and title are the way
-  home, the menu marks the current page with a pixel cursor, and "Build a
-  session" is the START button. Kept plain on purpose: the pixel art lives in
-  the pages, the footer pile and the 404.
+  Site header, in two rows. Row 1: the playbook's name (the way home; an institution's own logo sits
+  before it once set up) and the search box. Row 2: the menu, with a pixel
+  cursor on the current page and "Build a session" as the START button.
+  On a phone, row 2 and the search fold away behind the Menu button.
 {%- endcomment -%}
 {%- assign u = page.url -%}
 <header>
   <div class="header-inner">
     <a href="{{ '/' | relative_url }}" class="header-home"{% if u == '/' %} aria-current="page"{% endif %}>
-      <img src="{{ '/assets/branding/elixir-uk-logo-negative.svg' | relative_url }}" alt="ELIXIR-UK" class="header-logo" id="header-logo-img" />
-      <span class="header-title">{{ site.title | replace: " Playbook", "<br />Playbook" }}</span>
+      {%- comment %} Empty until an institution sets its own logo on the set-up page (assets/js/profile.js) {% endcomment %}
+      <img alt="" class="header-logo" id="header-logo-img" hidden />
+      <span class="header-title">{{ site.title }}</span>
     </a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" hidden>
+    <button type="button" class="btn nav-toggle" aria-expanded="false" aria-controls="main-nav" hidden>
       <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
     </button>
+    <form class="header-search" role="search" action="{{ '/search/' | relative_url }}" method="get">
+      <input type="search" name="q" placeholder="Search the playbook" aria-label="Search the playbook" />
+      <button type="submit" class="btn"><span class="pixel-icon" data-pixel-icon="find"></span><span class="sr-only">Search</span></button>
+    </form>
     <nav aria-label="Main" id="main-nav">
       {%- assign tp = false -%}{%- if page.status == 'talking-points' or u contains '/talking-points/' -%}{%- assign tp = true -%}{%- endif %}
       <a href="{{ '/modules/' | relative_url }}"{% if u contains '/modules/' and tp == false %} aria-current="page"{% endif %}>Modules</a>
@@ -22,7 +27,7 @@
       <a href="{{ '/talking-points/' | relative_url }}"{% if tp %} aria-current="page"{% endif %}>Talking points</a>
       <a href="{{ '/events/' | relative_url }}"{% if u contains '/events/' %} aria-current="page"{% endif %}>Events and news</a>
       <a href="{{ '/about/' | relative_url }}"{% if u contains '/about/' %} aria-current="page"{% endif %}>About</a>
-      <a href="{{ '/recommend/' | relative_url }}" class="nav-start"{% if u contains '/recommend/' %} aria-current="page"{% endif %}>Build a session</a>
+      <a href="{{ '/recommend/' | relative_url }}" class="btn btn-primary nav-start"{% if u contains '/recommend/' %} aria-current="page"{% endif %}>Build a session</a>
     </nav>
   </div>
   <script>

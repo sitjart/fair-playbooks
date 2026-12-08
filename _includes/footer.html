@@ -1,11 +1,17 @@
-<div class="footer-pile" data-pixel-pile aria-hidden="true"></div>
+{%- comment -%}
+  The bridge of the playbook's name (drawn by assets/js/pixel-icons.js), and
+  under it the navy footer: who made the kit, then the small print.
+{%- endcomment -%}
+<div class="footer-bridge" data-pixel-bridge aria-hidden="true"></div>
 <footer>
-  <div class="footer-partners">
-    <span class="footer-built">Built by the {{ site.brand.org_name }} – commissioned by {{ site.brand.commissioner }}</span>
-    <div class="footer-logos">
-      <img src="{{ '/assets/branding/elixir-uk-logo.svg' | relative_url }}" alt="ELIXIR-UK" class="footer-logo" />
-      <img src="{{ '/assets/branding/BioFAIR-logo.png' | relative_url }}" alt="BioFAIR" class="footer-logo" />
+  <div class="footer-inner">
+    <div class="footer-partners">
+      <span class="footer-built">Built by the {{ site.brand.org_name }} – commissioned by {{ site.brand.commissioner }}</span>
+      <div class="footer-logos">
+        <img src="{{ '/assets/branding/elixir-uk-logo-negative.svg' | relative_url }}" alt="ELIXIR-UK" class="footer-logo" />
+        <img src="{{ '/assets/branding/BioFAIR-logo.png' | relative_url }}" alt="BioFAIR" class="footer-logo footer-logo-white" />
+      </div>
     </div>
+    <p class="footer-note">Content is CC BY 4.0: reuse and adapt it. <a href="{{ '/branding/' | relative_url }}">Add your institution's contacts and branding</a> – <a href="https://github.com/elixir-uk/fair-playbooks">Source on GitHub</a> – <a href="{{ '/about/' | relative_url }}">About</a> – <a href="{{ '/about/accessibility/' | relative_url }}">Accessibility</a> – <a href="{{ '/about/privacy/' | relative_url }}">Privacy</a></p>
   </div>
-  <p class="footer-note">Content is CC BY 4.0: reuse and adapt it. <a href="{{ '/branding/' | relative_url }}">Add your institution's contacts and branding</a> – <a href="https://github.com/elixir-uk/fair-playbooks">Source on GitHub</a> – <a href="{{ '/about/' | relative_url }}">About</a> – <a href="{{ '/about/accessibility/' | relative_url }}">Accessibility</a> – <a href="{{ '/about/privacy/' | relative_url }}">Privacy</a></p>
 </footer>
