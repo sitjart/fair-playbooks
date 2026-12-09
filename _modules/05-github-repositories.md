@@ -12,7 +12,6 @@ audience: [researcher, postdoc, rdm-peer]
 scenario: [mid-project, ending-project]
 dataType: [code]
 intent: [how-to, hands-on-exercise]
-credit: "Slides drafted by Eva Caamaño Gutiérrez"
 sources:
   - name: "Linking GitHub to Zenodo – generating DOIs and adding to communities (Johnson, 2026)"
     url: "https://doi.org/10.5281/zenodo.20428659"
