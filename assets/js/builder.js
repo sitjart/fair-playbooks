@@ -58,7 +58,7 @@
   var EDITED = ['lines', 'prompt', 'poll', 'task', 'table', 'cards', 'numbered'];
   var EXTRA_NAMES = { lines: 'lines of text', image: 'an image', answers: 'an answers slide', task: 'an activity', poll: 'a vote' };
   // The playbook's own pixel icons (assets/js/pixel-icons.js), with a plain name for each
-  var ICON_NAMES = { find: 'Findable', key: 'Accessible', puzzle: 'Interoperable', reuse: 'Reusable', slides: 'Slides', dice: 'Game', speech: 'Talking', journey: 'Journey', flag: 'Goal', star: 'Star', floppy: 'Saved data', chest: 'Materials', printer: 'Print', chef: 'Recipe', sideroom: 'Side room', runner: 'Person', ghost: 'Missing', code: 'Code', branch: 'Branch', release: 'Release', licence: 'Licence', readme: 'README', archive: 'Archive', citation: 'Citation', terminal: 'Terminal', container: 'Container', test: 'Test' };
+  var ICON_NAMES = { find: 'Findable', key: 'Accessible', puzzle: 'Interoperable', reuse: 'Reusable', slides: 'Slides', dice: 'Game', speech: 'Talking', journey: 'Journey', flag: 'Goal', star: 'Star', floppy: 'Saved data', chest: 'Materials', printer: 'Print', chef: 'Recipe', sideroom: 'Side room', runner: 'Person', ghost: 'Missing', code: 'Code', branch: 'Branch', release: 'Release', licence: 'Licence', readme: 'README', archive: 'Archive', citation: 'Citation', terminal: 'Terminal', container: 'Container', test: 'Test', play: 'Present', poster: 'Poster' };
   var AXES = [['audience', 'Who it is for'], ['scenario', 'When to use it'], ['dataType', 'Kind of data'], ['intent', 'What the session does']];
 
   // ─── The module ────────────────────────────────────────────────────────
@@ -245,7 +245,7 @@
       '<fieldset data-step="-1"><legend>The module</legend>' +
       field('Title', 'title') +
       field('Summary', 'summary', { area: true, rows: 3, hint: 'Two or three sentences: who it is for and what they leave with.' }) +
-      '<div class="cert-row">' + field('Length in minutes', 'duration', { as: 'number', step: 5 }) + field('Place in the list', 'number', { as: 'number', hint: 'Sets the order among the modules.' }) + '</div>' +
+      '<div class="cert-row">' + field('Length in minutes', 'duration', { as: 'number', step: 5 }) + field('Module number', 'number', { as: 'number', step: 0.1, hint: 'Shown on its card and page; sets the order. A second version of a module: add .1 (0.1 shows as 0B).' }) + '</div>' +
       field('Title on the first slide', 'slide_title', { hint: 'Optional. Leave empty to use the title.' }) +
       field('Subtitle on the first slide', 'slide_subtitle', { hint: 'Optional.' }) +
       field('What\'s in it for participants', 'benefit', { hint: 'One sentence, shown on the first slide. Optional.' }) +
