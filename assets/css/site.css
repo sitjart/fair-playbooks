@@ -304,14 +304,14 @@ footer a:hover { text-decoration-thickness: 3px; }
 .restart { margin-top: 1.5rem; }
 .btn-primary .pixel-icon { --accent: #fff; }   /* accent parts of an icon would vanish on an accent button */
 /* A row of buttons */
-.hero-cta, .brand-actions, .level-complete-actions, .nosignal-actions, .pack-downloads, .subnav, .promo-formats, .act-print {
+.hero-cta, .brand-actions, .nosignal-actions, .pack-downloads, .subnav, .promo-formats, .act-print {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem;
 }
 
 /* ─── 4.4 Box ─────────────────────────────────────────────────────────── */
 /* Everything that frames content: cards, callouts, quotes, forms, panels. */
 .card, .fac-card, .choice, .secondary-card, .callout, blockquote,
-.prose details, .level-complete, .page-toc, .print-sheet,
+.prose details, .page-toc, .print-sheet,
 .brand-form fieldset, .brand-status, .nosignal, .nosignal-card, .primary-card, .world {
   background: var(--surface); color: var(--ink); border: var(--outline); box-shadow: var(--shadow);
   padding: 1.3rem 1.5rem; margin: 1.5rem 0;
@@ -324,7 +324,7 @@ a.card:hover, .choice:hover, .secondary-card:hover { color: var(--ink); transfor
 /* Dashed box: something to print or show on a slide, not part of the page */
 .print-sheet, .fac-slide { border: 2px dashed var(--line-strong); box-shadow: none; }
 /* Boxes that hold running text keep to the text width; grids and tables use the whole page */
-.callout, blockquote, .fac-card, .prose details, .level-complete, .brand-status, .info-block { max-width: calc(var(--measure) + 3rem); }
+.callout, blockquote, .fac-card, .prose details, .brand-status, .info-block { max-width: calc(var(--measure) + 3rem); }
 blockquote > :last-child, .callout > :last-child { margin-bottom: 0; }
 /* Callout: its first <strong> is a tag sitting on the top edge, like the
    title of a game dialogue box. */
@@ -672,9 +672,6 @@ mark { background: var(--soft); color: inherit; font-weight: 700; }
 .world-goal .pixel-icon { width: 2.6rem; height: 2.6rem; }
 
 /* End of a module: print certificates, make a poster */
-.level-complete { display: flex; gap: 1.2rem; align-items: flex-start; margin-top: 3rem; }
-.level-complete-star { width: 3rem; height: 3rem; }
-.level-complete p { margin: 0 0 0.8rem; }
 
 /* Toasts: "Level complete", "Secret found" */
 .game-toasts { position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%); z-index: 300; display: grid; gap: 0.6rem; pointer-events: none; }

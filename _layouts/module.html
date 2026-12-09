@@ -32,18 +32,20 @@ layout: default
 {%- assign body_parts = content | split: slot -%}
 {%- assign present_page = site.pages | where: "module", id | first -%}
 
-{% if has_session %}
 <section class="workshop-pack">
   <p class="workshop-pack-eyebrow">Get the materials</p>
   <div class="pack-downloads">
+    {% if has_session %}
     {% if present_page %}<a class="btn btn-primary" href="{{ present_page.url | relative_url }}" title="In the browser. Press S for the script.">Present live</a>{% endif %}
     <button type="button" class="btn" data-download="pptx" title=".pptx: edit it, or save it as a PDF, in PowerPoint, Keynote or Google Slides">PowerPoint</button>
     <button type="button" class="btn" data-download="docx" title=".docx for Word or Google Docs">Facilitator guide</button>
     <button type="button" class="btn" data-download="handout" title="Word file to send as the session starts">Participant handout</button>
+    {% endif %}
+    <a class="btn" href="{{ '/promo/' | relative_url }}?module={{ id }}" title="A slide, a square post or an A4 flyer to advertise the session">Poster</a>
+    <a class="btn" href="{{ '/certificate/' | relative_url }}?module={{ id }}" title="Print one for each participant">Certificates</a>
   </div>
-  <p class="muted">Built from the session below, with your institution's branding and contacts. <a href="{{ '/branding/' | relative_url }}">Set up your institution</a></p>
+  <p class="muted">All made with your institution's branding and contacts. <a href="{{ '/branding/' | relative_url }}">Set up your institution</a></p>
 </section>
-{% endif %}
 
 {% if page.sources and page.sources.size > 0 %}
 <section class="sources-strip">
@@ -177,18 +179,6 @@ layout: default
   {{ content }}
 </article>
 {% endif %}
-
-<div class="level-complete">
-  <span class="pixel-icon level-complete-star" data-pixel-icon="star"></span>
-  <div>
-    <p class="eyebrow">Session complete</p>
-    <p>Ran this session? Print a certificate for each participant, or make a poster for the next one.</p>
-    <div class="level-complete-actions">
-      <a class="btn btn-primary" href="{{ '/certificate/' | relative_url }}?module={{ id }}"><span class="pixel-icon" data-pixel-icon="printer"></span>Print certificates</a>
-      <a class="btn" href="{{ '/promo/' | relative_url }}?module={{ id }}">Make a poster</a>
-    </div>
-  </div>
-</div>
 
 <div class="mod-footer">
   <a href="{{ '/modules/' | relative_url }}" class="btn">← All modules</a>

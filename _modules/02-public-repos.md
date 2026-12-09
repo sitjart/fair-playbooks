@@ -5,7 +5,6 @@ summary: "For many life-science data types (sequencing, proteomics, protein and 
 certificate: "Making research data FAIR through a public repository"   # what the certificate of attendance says was covered
 duration: 60
 prerequisites: ["00-what-is-fair"]
-credit: "Built from FAIR Pointers and the Galaxy Training Network tutorial FAIRification of an RNAseq dataset"
 sources:
   - name: "Galaxy Training Network – FAIRification of an RNAseq dataset"
     url: "https://training.galaxyproject.org/training-material/topics/fair/tutorials/fair-rna/tutorial.html"
