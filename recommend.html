@@ -23,7 +23,6 @@ extra_js:
 "title": {{ m.title | jsonify }},
 "summary": {{ m.summary | jsonify }},
 "number": {{ m.number | default: 0 }},
-"isSideRoom": {{ m.isSideRoom | default: false }},
 "minutes": {{ m.duration | default: 0 }},
 "playbook": {% if m.playbook %}{{ m.playbook | jsonify }}{% else %}[]{% endif %},
 "audience": {% if m.audience %}{{ m.audience | jsonify }}{% else %}[]{% endif %},

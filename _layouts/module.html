@@ -15,10 +15,9 @@ layout: default
   <div class="mod-title-content">
     {%- assign st = site.data.statuses[page.status] -%}
     {%- include module-code.html mod=page -%}
-    {%- if module_code != '' or page.isSideRoom or st %}
+    {%- if module_code != '' or st %}
     <div class="mod-hero-badges">
       {% if module_code != '' %}<span class="badge">Module {{ module_code }}</span>{% endif %}
-      {% if page.isSideRoom %}<span class="badge">side room</span>{% endif %}
       {% if st %}<span class="status-chip">{{ st.label }}</span>{% endif %}
     </div>
     {%- endif %}

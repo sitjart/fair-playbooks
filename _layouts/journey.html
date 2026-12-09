@@ -49,7 +49,7 @@ layout: default
       <li class="world-node">
         <a href="{{ mod.url | relative_url }}">
           <span class="world-level">Step {{ forloop.index }}</span>
-          <span class="world-circle">{%- if mod.isSideRoom -%}<span class="pixel-icon" data-pixel-icon="sideroom"></span>{%- else -%}<span class="pixel-icon" data-pixel-icon="slides"></span>{%- endif -%}</span>
+          <span class="world-circle"><span class="pixel-icon" data-pixel-icon="slides"></span></span>
           <strong class="world-name">{{ mod.title }}</strong>
           {%- assign st = site.data.statuses[mod.status] -%}{% if st %}<span class="status-chip">{{ st.label }}</span>{% endif %}
           <span class="world-time">{{ mod.duration }} min</span>

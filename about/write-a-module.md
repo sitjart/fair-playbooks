@@ -69,7 +69,6 @@ playbook: [fairification]
 | `sources` | Everything the module is built from. Shown as "Built from" on the page and on the closing "Credits and licence" slide. |
 | `audience`, `scenario`, `dataType`, `intent` | How the session builder matches the module to someone's answers. Use only the values below. |
 | `playbook` | `fairification` or `communicate-advocate`. |
-| `isSideRoom` | `true` for a side-room module: it gets a side-room icon instead of a number. |
 | `status` | Leave it out when the module has a full session people can run. `in-progress` (being written) or `outline` (notes only, not planned as a full session) adds a label on its card, page and journeys, and keeps it out of Build a session, the promo kit and certificates. The labels and explanations are in `_data/statuses.yml`. |
 
 Values the session builder understands. Each one is a button in [Build a session](../../recommend/):
