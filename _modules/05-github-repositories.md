@@ -24,6 +24,7 @@ session:
     tip: "Emphasise that this is a practical co-design session, not a general introduction to FAIR. Frame the room around advice and behaviour change, not technical perfection."
     slides:
       - headline: "Making code FAIR"
+        icon: code
         intro: "A short session for RDM professionals advising researchers and data and research technical professionals"
         lines:
           - "Output today: a draft checklist for FAIRer GitHub repositories"
@@ -31,17 +32,22 @@ session:
         intro: "GitHub often supports open science, but openness alone is not FAIR."
         cards:
           - title: "The problem"
+            icon: ghost
             text: "Repositories can be visible but still hard to understand, cite, run, assess or reuse."
           - title: "The opportunity"
+            icon: star
             text: "Small, realistic changes can make code more findable, accessible, interoperable and reusable."
           - title: "The product"
+            icon: test
             text: "A checklist RDM professionals can use when advising researchers on sharing code on GitHub."
       - headline: "An important boundary"
         intro: "GitHub is a development and sharing space – not a general-purpose data repository."
         cards:
           - title: "Use GitHub for"
+            icon: code
             items: ["Analysis code and scripts", "Workflow definitions", "Documentation and templates", "Issues, versions and project history"]
           - title: "Use specialist infrastructure for"
+            icon: archive
             items: ["Large research datasets", "Sensitive or personal data", "Long-term scholarly preservation", "Controlled access and institutional storage"]
         prompt: "GitHub should normally sit alongside trusted repositories, institutional storage and persistent identifiers."
         notes: "This avoids the common mistake of treating GitHub as the complete FAIR solution."
@@ -65,6 +71,7 @@ session:
     tip: "Ask participants to name concrete features, not simply “good documentation”."
     slide:
       headline: "What does good look like?"
+      icon: star
       intro: "Move from frustrations to positive patterns."
       lines:
         - "Citable, versioned and licensed"
@@ -93,6 +100,7 @@ session:
             icon: reuse
             text: "Can someone understand, run, test and adapt it?"
       - headline: "F – make the exact repository findable"
+        icon: find
         intro: "Minimum means discoverable, identifiable and connected."
         lines:
           - "Clear name, description and topics"
@@ -103,6 +111,7 @@ session:
         prompt: "Could someone cite the exact version used in the analysis?"
         notes: "Low-hanging fruit: README, topics, CITATION.cff, a release tag. A Zenodo DOI is one practical route, not the only possible way to make the code persist."
       - headline: "A – make the repository accessible"
+        icon: key
         intro: "Access means reachable, permissioned and usable from a clean environment."
         lines:
           - "A public repository where possible"
@@ -113,23 +122,26 @@ session:
         prompt: "Can a new user get the right version and understand what they are allowed to do?"
         notes: "Add local advice on choosing a licence and on sensitive data. GitHub should not host sensitive or personal datasets."
       - headline: "I – make the code work with other tools"
+        icon: puzzle
         intro: "Interoperability depends on formats, schemas, vocabularies and assumptions."
         lines:
-          - "Standard input and output formats, with the input schema documented"
+          - "Standard input and output formats"
+          - "The input schema documented"
           - "Example inputs and outputs"
-          - "Controlled vocabularies and machine-readable metadata where relevant"
+          - "Controlled vocabularies and machine-readable metadata"
           - "No hard-coded paths or credentials"
         prompt: "Could someone plug this into another workflow without decoding private assumptions?"
         notes: "Flag human judgement calls explicitly. Keep the standards and examples sensitive to the discipline: not every repository needs every format or workflow system."
       - headline: "R – make the code genuinely reusable"
+        icon: reuse
         intro: "Availability is not enough: users need to understand, run, trust and adapt it."
         lines:
           - "Purpose, scope and limits explained"
-          - "Minimal working examples, test data and automated tests"
-          - "Pinned dependencies and the environment, runtime and operating system it needs"
+          - "Examples, test data and automated tests"
+          - "Pinned dependencies and the environment it needs"
           - "Provenance: version, parameters, inputs"
         prompt: "Could someone reproduce the intended result without emailing the author?"
-        notes: "Best practice here: a container, tests, examples and provenance."
+        notes: "Say what the code needs to run: runtime, memory, operating system. Best practice here: a container, tests, examples and provenance."
   - title: "Minimum or best practice?"
     minutes: "40–50"
     script: "Now we sort. Take the ideas from the two activities and the FAIR slides, and decide for each one: is it something every public research repository should have, or is it aspirational? Classify for RDM advice, not for software perfection."
@@ -139,8 +151,10 @@ session:
       intro: "Sort ideas into what every repository should have and what is aspirational."
       cards:
         - title: "Minimum"
+          icon: test
           text: "Should be realistic for most research code shared publicly."
         - title: "Best practice"
+          icon: container
           text: "Improves robustness, but may need more skill, time or infrastructure."
       task:
         who: "As a group"
@@ -158,10 +172,13 @@ session:
       intro: "The README should let a new user decide whether and how to use the repository."
       cards:
         - title: "What it covers"
+          icon: readme
           items: ["Overview and repository structure", "Requirements and installation", "How to run it", "Inputs and outputs", "Citation, licence, related data and paper"]
         - title: "Do"
+          icon: test
           items: ["State the purpose clearly", "Give practical commands", "Explain the folder structure", "Include citation links"]
         - title: "Don't"
+          icon: ghost
           items: ["Assume prior knowledge", "Hide environment details", "Let instructions go stale", "Make it too long"]
   - title: "The checklist"
     minutes: "55–60"
@@ -173,13 +190,20 @@ session:
         numbered: true
         cards:
           - title: "Add a README"
+            icon: readme
           - title: "Add a licence"
+            icon: licence
           - title: "Tag a release"
+            icon: release
           - title: "Archive the release"
+            icon: archive
           - title: "Add a citation"
+            icon: citation
           - title: "Link outputs"
+            icon: branch
         prompt: "Guide: [Linking GitHub to Zenodo – generating DOIs and adding to communities](https://doi.org/10.5281/zenodo.20428659) (Johnson, 2026)"
       - headline: "And you: would you add anything to the checklist?"
+        icon: speech
 ---
 
 When the community puts code on GitHub to share methods, we tend to do well on Open Science and less well on FAIR. A repository without a licence, README or DOI is very hard to make FAIR. Small, targeted changes can make a big difference.
