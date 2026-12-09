@@ -1,7 +1,7 @@
 ---
 title: "FAIRification of GitHub repositories"
 number: 5
-summary: "How to make code and analytical pipelines shared on GitHub FAIR as well as open. Covers the minimum-viable checklist (licence, README, citation, archived release) and the aspirational best-practice layer (containers, workflow standards, machine-readable metadata)."
+summary: "For researchers who share code or pipelines on GitHub. Participants work out what makes code hard to reuse, sort fixes into the minimum and best practice, and leave with a checklist: README, licence, release, archive, citation and linked outputs."
 duration: 60
 prerequisites: []
 tags: [github, code, reproducibility]
