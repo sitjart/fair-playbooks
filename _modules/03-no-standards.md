@@ -347,7 +347,7 @@ session:
 
 A lot of research data has no dedicated public repository, and a spreadsheet is how most researchers hold it. Here, spreadsheet means any tabular format: Excel, Google Sheets, CSV or TSV.
 
-This module is for researchers, postdocs, PhD students, lab managers, and anyone who creates, curates or hands over tabular data where no discipline repository or standard exists. It assumes they know what FAIR is; if not, run [What is FAIR data, and why do I need it?](../00-what-is-fair/) first. If their data type does have a community repository, use [When a public repository solves most of the problem](../02-public-repos/) instead. For code and analysis scripts, see [FAIRification of GitHub repositories](../05-github-side-room/).
+This module is for researchers, postdocs, PhD students, lab managers, and anyone who creates, curates or hands over tabular data where no discipline repository or standard exists. It assumes they know what FAIR is; if not, run [What is FAIR data, and why do I need it?](../00-what-is-fair/) first. If their data type does have a community repository, use [When a public repository solves most of the problem](../02-public-repos/) instead. For code and analysis scripts, see [FAIRification of GitHub repositories](../05-github-repositories/).
 
 ## The decision
 

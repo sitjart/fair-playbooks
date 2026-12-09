@@ -16,7 +16,7 @@
 
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const BASE = (process.argv[2] || 'http://localhost:4000/fair-playbooks').replace(/\/$/, '');
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -24,6 +24,8 @@ const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 // Every built page, as its address on the local server
 const pages = readdirSync('_site', { recursive: true })
   .filter((f) => f.endsWith('.html'))
+  // A page that only forwards to another address (an old link kept working) has nothing to check
+  .filter((f) => !/http-equiv="refresh"/i.test(readFileSync('_site/' + f, 'utf8')))
   .map((f) => '/' + f.replace(/index\.html$/, ''))
   .sort();
 if (!pages.length) { console.error('No pages in _site – did the build run?'); process.exit(1); }
