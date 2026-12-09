@@ -58,7 +58,7 @@
   var EDITED = ['lines', 'prompt', 'poll', 'task', 'table', 'cards', 'numbered'];
   var EXTRA_NAMES = { lines: 'lines of text', image: 'an image', answers: 'an answers slide', task: 'an activity', poll: 'a vote' };
   // The playbook's own pixel icons (assets/js/pixel-icons.js), with a plain name for each
-  var ICON_NAMES = { find: 'Findable', key: 'Accessible', puzzle: 'Interoperable', reuse: 'Reusable', slides: 'Slides', dice: 'Game', speech: 'Talking', journey: 'Journey', flag: 'Goal', star: 'Star', floppy: 'Saved data', chest: 'Materials', printer: 'Print', chef: 'Recipe', sideroom: 'Side room', runner: 'Person', ghost: 'Missing' };
+  var ICON_NAMES = { find: 'Findable', key: 'Accessible', puzzle: 'Interoperable', reuse: 'Reusable', slides: 'Slides', dice: 'Game', speech: 'Talking', journey: 'Journey', flag: 'Goal', star: 'Star', floppy: 'Saved data', chest: 'Materials', printer: 'Print', chef: 'Recipe', sideroom: 'Side room', runner: 'Person', ghost: 'Missing', code: 'Code', branch: 'Branch', release: 'Release', licence: 'Licence', readme: 'README', archive: 'Archive', citation: 'Citation', terminal: 'Terminal', container: 'Container', test: 'Test' };
   var AXES = [['audience', 'Who it is for'], ['scenario', 'When to use it'], ['dataType', 'Kind of data'], ['intent', 'What the session does']];
 
   // ─── The module ────────────────────────────────────────────────────────
