@@ -1,7 +1,6 @@
 ---
 title: "FAIRification of GitHub repositories"
 number: 5
-status: in-progress   # see _data/statuses.yml; slides drafted by Eva, to be checked before it is ready
 summary: "How to make code and analytical pipelines shared on GitHub FAIR as well as open. Covers the minimum-viable checklist (licence, README, citation, archived release) and the aspirational best-practice layer (containers, workflow standards, machine-readable metadata)."
 duration: 60
 prerequisites: []
