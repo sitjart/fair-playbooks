@@ -14,10 +14,11 @@ layout: default
 <div class="mod-title">
   <div class="mod-title-content">
     {%- assign st = site.data.statuses[page.status] -%}
-    {%- if page.isSideRoom or page.variant or st %}
+    {%- include module-code.html mod=page -%}
+    {%- if module_code != '' or page.isSideRoom or st %}
     <div class="mod-hero-badges">
+      {% if module_code != '' %}<span class="badge">Module {{ module_code }}</span>{% endif %}
       {% if page.isSideRoom %}<span class="badge">side room</span>{% endif %}
-      {% if page.variant %}<span class="variant-chip">{{ page.variant | replace_first: ' – ', ' version – ' }}</span>{% endif %}
       {% if st %}<span class="status-chip">{{ st.label }}</span>{% endif %}
     </div>
     {%- endif %}
@@ -34,15 +35,17 @@ layout: default
 
 <section class="workshop-pack">
   <p class="workshop-pack-eyebrow">Get the materials</p>
+  {%- if has_session %}
   <div class="pack-downloads">
-    {% if has_session %}
-    {% if present_page %}<a class="btn btn-primary" href="{{ present_page.url | relative_url }}" title="In the browser. Press S for the script.">Present live</a>{% endif %}
-    <button type="button" class="btn" data-download="pptx" title=".pptx: edit it, or save it as a PDF, in PowerPoint, Keynote or Google Slides">PowerPoint</button>
-    <button type="button" class="btn" data-download="docx" title=".docx for Word or Google Docs">Facilitator guide</button>
-    <button type="button" class="btn" data-download="handout" title="Word file to send as the session starts">Participant handout</button>
-    {% endif %}
-    <a class="btn" href="{{ '/promo/' | relative_url }}?module={{ id }}" title="A slide, a square post or an A4 flyer to advertise the session">Poster</a>
-    <a class="btn" href="{{ '/certificate/' | relative_url }}?module={{ id }}" title="Print one for each participant">Certificates</a>
+    {% if present_page %}<a class="btn btn-primary" href="{{ present_page.url | relative_url }}" title="In the browser. Press S for the script."><span class="pixel-icon" data-pixel-icon="play"></span>Present live</a>{% endif %}
+    <button type="button" class="btn" data-download="pptx" title=".pptx: edit it, or save it as a PDF, in PowerPoint, Keynote or Google Slides"><span class="pixel-icon" data-pixel-icon="slides"></span><span class="pack-dl-label">PowerPoint</span></button>
+    <button type="button" class="btn" data-download="docx" title=".docx for Word or Google Docs"><span class="pixel-icon" data-pixel-icon="chef"></span><span class="pack-dl-label">Facilitator guide</span></button>
+    <button type="button" class="btn" data-download="handout" title="Word file to send as the session starts"><span class="pixel-icon" data-pixel-icon="readme"></span><span class="pack-dl-label">Participant handout</span></button>
+  </div>
+  {%- endif %}
+  <div class="pack-downloads">
+    <a class="btn" href="{{ '/promo/' | relative_url }}?module={{ id }}" title="A slide, a square post or an A4 flyer to advertise the session"><span class="pixel-icon" data-pixel-icon="poster"></span>Poster</a>
+    <a class="btn" href="{{ '/certificate/' | relative_url }}?module={{ id }}" title="Print one for each participant"><span class="pixel-icon" data-pixel-icon="star"></span>Certificates</a>
   </div>
   <p class="muted">All made with your institution's branding and contacts. <a href="{{ '/branding/' | relative_url }}">Set up your institution</a></p>
 </section>
@@ -53,7 +56,7 @@ layout: default
   <ul class="sources-list">
     {% for s in page.sources %}
       <li>
-        <span class="pixel-icon" data-pixel-icon="floppy"></span>
+        <span class="pixel-icon" data-pixel-icon="citation"></span>
         <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>
         {% if s.note %}<span class="sources-note"> – {{ s.note }}</span>{% endif %}
       </li>

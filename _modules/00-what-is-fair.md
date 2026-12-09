@@ -1,8 +1,7 @@
 ---
 title: "What is FAIR data, and why do I need it?"
 number: 0
-variant: "Short – 20-minute primer"   # the long version is 00-more-publications-stronger-grants
-summary: "FAIR data is Findable, Accessible, Interoperable and Reusable. It describes whether data can be found, downloaded, understood and reused by people and machines when you decide to share it, openly or with restricted access. This module is a foundation primer for audiences new to the topic."
+summary: "FAIR data is Findable, Accessible, Interoperable and Reusable. It describes whether data can be found, downloaded, understood and reused by people and machines when you decide to share it, openly or with restricted access. A 20-minute primer for audiences new to the topic: the short version of 0B, to put at the start of a longer session."
 benefit: "Know what the four letters ask of your data, and what FAIR doesn't mean."
 certificate: "What FAIR data is: the four groups of FAIR principles and common misconceptions"
 duration: 20

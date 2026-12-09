@@ -52,7 +52,7 @@ playbook: [fairification]
 
 | Field | What it does |
 |---|---|
-| `title`, `number` | The module's name and number. The number sets the order and sets the order modules are listed in. It isn't shown on the site, so a new module can go between two others: give it a number in between, such as 2.5. |
+| `title`, `number` | The module's name and number. The number is shown on its card and page, and sets the order modules are listed in. A new module takes the next free whole number. Two versions of one module share a number: give them 0 and 0.1, and they show as 0A and 0B. Say in the summary how they differ. |
 | `summary` | Shown in the module list and in the session builder's suggestions. |
 | `certificate` | What the certificate of attendance says people took part in, e.g. "Making existing research data FAIR". Write it as a topic, not the module's title. If you leave it out, the certificate uses the title. |
 | `slide_title`, `slide_subtitle` | The title slide. If you leave them out, the title slide uses `title`. |
@@ -65,7 +65,6 @@ playbook: [fairification]
 | `playbook` | `fairification` or `communicate-advocate`. |
 | `isSideRoom` | `true` for a side-room module: it gets a side-room icon instead of a number. |
 | `status` | Leave it out when the module has a full session people can run. `in-progress` (being written) or `outline` (notes only, not planned as a full session) adds a label on its card, page and journeys, and keeps it out of Build a session, the promo kit and certificates. The labels and explanations are in `_data/statuses.yml`. |
-| `variant` | Only when a module exists in two versions side by side, e.g. `"A – as submitted"` and `"B – playbook"`. Shown as a label on both. Add `in_builder: false` to the version that shouldn't be suggested in Build a session. |
 
 Values the session builder understands. Each one is a button in [Build a session](../../recommend/):
 

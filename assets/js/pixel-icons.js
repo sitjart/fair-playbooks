@@ -145,6 +145,44 @@
       '................',
       '................'
     ],
+    // Play: a screen with a play arrow (Present live)
+    play: [
+      '................',
+      '.kkkkkkkkkkkkkk.',
+      '.kwwwwwwwwwwwwk.',
+      '.kwwwwbwwwwwwwk.',
+      '.kwwwwbbwwwwwwk.',
+      '.kwwwwbbbwwwwwk.',
+      '.kwwwwbbbbwwwwk.',
+      '.kwwwwbbbwwwwwk.',
+      '.kwwwwbbwwwwwwk.',
+      '.kwwwwbwwwwwwwk.',
+      '.kwwwwwwwwwwwwk.',
+      '.kkkkkkkkkkkkkk.',
+      '.......kk.......',
+      '.....kkkkkk.....',
+      '................',
+      '................'
+    ],
+    // Poster: a pinned sheet with a picture and a caption
+    poster: [
+      '................',
+      '.......aa.......',
+      '.......aa.......',
+      '..kkkkkkkkkkkk..',
+      '..kwwwwwwwwwwk..',
+      '..kwbbbbbbbbwk..',
+      '..kwbbbbbbabwk..',
+      '..kwbbkbbbbbwk..',
+      '..kwbkkkbbbbwk..',
+      '..kwkkkkkbkbwk..',
+      '..kwkkkkkkkkwk..',
+      '..kwwwwwwwwwwk..',
+      '..kwkkkkkkwwwk..',
+      '..kwwwwwwwwwwk..',
+      '..kkkkkkkkkkkk..',
+      '................'
+    ],
     // Code and repositories (module 05 and any module about sharing code).
     // Original drawings: not GitHub's logo or Octocat, which are its trademarks.
     // Code: angle brackets and a slash

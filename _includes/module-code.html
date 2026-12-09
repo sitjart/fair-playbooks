@@ -1,0 +1,20 @@
+{%- comment -%}
+  A module's number as shown on the site. A module that comes in two versions
+  has two numbers with the same whole part: the whole number shows as A, the
+  other (0.1, say) as B. So 0 → 0A and 0.1 → 0B; any other number shows as it
+  is. Talking points have none. Sets module_code (empty when there is none).
+  Pass mod.
+{%- endcomment -%}
+{%- assign module_code = '' -%}
+{%- if include.mod.status != 'talking-points' and include.mod.number != nil -%}
+  {%- assign whole = include.mod.number | floor -%}
+  {%- assign module_code = whole | append: '' -%}
+  {%- if include.mod.number != whole -%}
+    {%- assign module_code = module_code | append: 'B' -%}
+  {%- else -%}
+    {%- for other in site.modules -%}
+      {%- assign other_whole = other.number | floor -%}
+      {%- if other.number != other_whole and other_whole == whole and other.status != 'talking-points' -%}{%- assign module_code = module_code | append: 'A' -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}

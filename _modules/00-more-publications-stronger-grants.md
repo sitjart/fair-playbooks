@@ -1,7 +1,6 @@
 ---
 title: "More publications, stronger grants: making your data work harder"
 number: 0.1
-variant: "Long – full session"   # the short version is 00-what-is-fair
 summary: "A FAIRy Tale. A more in-depth introduction to FAIR for researchers, clinicians and wet-lab scientists: the four elements of reusable research, what each FAIR letter asks of you, with good and bad practice, and one change you can make from today to increase the impact of your project."
 benefit: "Leave with one change you can make from today to increase the impact of your project."
 certificate: "FAIR in depth: making your data work harder"

@@ -6,10 +6,8 @@ permalink: /modules/
 {%- assign modules = site.modules | sort: 'number' -%}
 <h1>All modules</h1>
 <p class="muted">Sessions for researchers and students who need to make their data FAIR. For talking points by audience, see <a href="{{ '/talking-points/' | relative_url }}">Talking points</a>.</p>
-{% for mod in modules %}{% if mod.status == 'talking-points' %}{% continue %}{% endif %}
-  <a href="{{ mod.url | relative_url }}" class="card">
-    {% if mod.status == 'talking-points' %}<span class="badge">Talking points</span>{% else %}<span class="badge">Module</span>{% endif %}{% if mod.variant %} <span class="variant-chip">{{ mod.variant | replace_first: ' – ', ' version – ' }}</span>{% endif %} {%- assign st = site.data.statuses[mod.status] -%}{% if st and mod.status != 'talking-points' %}<span class="status-chip">{{ st.label }}</span>{% endif %}
-    <strong class="card-title">{{ mod.title }}</strong>
-    <span class="card-meta">{{ mod.summary }}</span>
-  </a>
-{% endfor %}
+<div class="card-grid">
+  {%- for mod in modules %}{% if mod.status == 'talking-points' %}{% continue %}{% endif %}
+  {% include module-card.html mod=mod %}
+  {%- endfor %}
+</div>

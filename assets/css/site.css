@@ -265,7 +265,7 @@ footer a:hover { text-decoration-thickness: 3px; }
 /* ─── 4.2 Tag: a small flat block ─────────────────────────────────────── */
 /* A fact about the thing it sits on: its kind, version, status or time.
    No outline and no shadow, so it never looks clickable. */
-.badge, .variant-chip, .status-chip, .fac-time, .fac-pill, .fac-optional,
+.badge, .status-chip, .fac-time, .fac-pill, .fac-optional,
 .secondary-band, .diff-num, .callout > strong:first-child,
 .brand-form legend {
   display: inline-block; padding: 0.3rem 0.55rem; background: var(--ink); color: #fff;
@@ -409,6 +409,7 @@ main:has(> .band) { padding-top: 0; padding-bottom: 0; }
 .module-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.6rem; }
 .module-number { font-size: 1.8rem; line-height: 1; margin-bottom: 0.4rem; }
 .module-card-top .module-number { margin-bottom: 0; }
+.module-code { min-width: 2.4rem; padding: 0.3rem 0.45rem 0.25rem; background: var(--ink); color: #fff; font-size: 1.15rem; text-align: center; }
 .module-title { display: block; font-size: var(--fs-lead); line-height: 1.3; }
 .module-summary { color: var(--muted); font-size: var(--fs-ui); margin: 0.6rem 0 1rem; flex: 1; }
 .module-meta { display: flex; gap: 0.5rem; margin-top: auto; font-size: var(--fs-pixel); line-height: 1.8; color: var(--muted); border-top: 2px solid var(--line); padding-top: 0.8rem; }
@@ -474,6 +475,8 @@ main:has(> .band) { padding-top: 0; padding-bottom: 0; }
 /* A label, a row of buttons and one line of small print. No box. */
 .workshop-pack { margin: 1.5rem 0 2.5rem; }
 .workshop-pack .muted { margin: 1rem 0 0; }
+.workshop-pack .pack-downloads + .pack-downloads { margin-top: 0.9rem; }
+.pack-downloads .pixel-icon { width: 1.25rem; height: 1.25rem; flex: none; }
 
 /* ─── Journeys ────────────────────────────────────────────────────────── */
 .journey-body { margin: 1.5rem 0; }
