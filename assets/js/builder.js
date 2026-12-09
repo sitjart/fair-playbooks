@@ -295,7 +295,7 @@
   function slug(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'new-module'; }
   function send() {
     var m = build();
-    deckData.textContent = JSON.stringify({ id: slug(m.title), number: m.number || 0, title: m.title || 'New module', summary: m.summary || '', slideTitle: m.slide_title || m.title || 'New module', slideSubtitle: m.slide_subtitle || null, benefit: m.benefit || null, hook: null, url: '', session: m.session || [], sources: m.sources || [], credit: null, principles: PRINCIPLES, html: '' });
+    deckData.textContent = JSON.stringify({ id: slug(m.title), number: m.number || 0, title: m.title || 'New module', summary: m.summary || '', slideTitle: m.slide_title || m.title || 'New module', slideSubtitle: m.slide_subtitle || null, benefit: m.benefit || null, hook: null, url: '', session: m.session || [], sources: m.sources || [], principles: PRINCIPLES, html: '' });
     if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: 'fair-builder', module: m, at: S.at }, location.origin);
     mark();
     var list = check(m);
