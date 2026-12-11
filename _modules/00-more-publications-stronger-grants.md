@@ -9,7 +9,7 @@ prerequisites: []
 # Authors of the original BIOMEDASA FAIR talk (v3.0, March 2026).
 leadContributors: ["Dr Zeliha Gozde Sahin", "Dr Eva Caamaño Gutiérrez", "Dr Saskia Lawson-Tovey"]
 sources:
-  - name: "BIOMEDASA – More Publications, Stronger Grants: Making Your Data Work Harder (FAIR talk, v3.0, March 2026)"
+  - name: "Caamaño Gutiérrez, E., Sahin, Z. G., & Lawson-Tovey, S. (2026, April 24). More Publications, Stronger Grants: Making Your Data Work Harder. Zenodo. https://doi.org/10.5281/zenodo.19728796"
     note: "By Dr Zeliha Gozde Sahin, Dr Eva Caamaño Gutiérrez and Dr Saskia Lawson-Tovey, Computational Biology Facility (CBF), University of Liverpool. Co-designers and advisors: Dr Anthony Evans, Dr Christina McDonald, Dr Susana Gonzalez Dominguez, Dr Maria Tsakiroglou, Dr Shakir Atoyebi."
 tags: [foundations, principles, biomedical, clinical]
 playbook: [fairification]
